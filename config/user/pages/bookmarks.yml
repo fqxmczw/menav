@@ -373,12 +373,12 @@ categories:
             url: https://ai.chatflowsai.com/dashboard
             icon: fas fa-link
             description: ""
-          - name: 「林夕」公益站
-            url: https://k40.shengqainbang.cn/dashboard
+          - name: Agent Router
+            url: https://agentrouter.org/console
             icon: fas fa-link
             description: ""
-          - name: Agent Router
-            url: https://ps.air-outer.com/console
+          - name: 「林夕」公益站
+            url: https://k40.shengqainbang.cn/dashboard
             icon: fas fa-link
             description: ""
           - name: 福利站
@@ -422,11 +422,23 @@ categories:
             icon: fas fa-link
             description: ""
           - name: Agent Router
-            url: https://agentrouter.org/console
+            url: https://ps.air-outer.com/console
             icon: fas fa-link
             description: ""
           - name: AnyRouter | Claude Code 共享平台
             url: https://docs.anyrouter.top/
+            icon: fas fa-link
+            description: ""
+          - name: Fuli
+            url: https://apifuli.com/dashboard
+            icon: fas fa-link
+            description: ""
+          - name: ZZ公益站
+            url: https://zz.7myz.cn/dashboard
+            icon: fas fa-link
+            description: ""
+          - name: 66API
+            url: https://66api.live/overview
             icon: fas fa-link
             description: ""
       - name: 工具
