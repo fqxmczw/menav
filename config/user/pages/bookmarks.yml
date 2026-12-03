@@ -401,16 +401,24 @@ categories:
             url: https://sub.omniai.cc/dashboard
             icon: fas fa-link
             description: ""
-          - name: 少十元
-            url: https://shaoshiyuan.xyz/dashboard/overview
-            icon: fas fa-link
-            description: ""
           - name: 港湾 API
             url: https://ee66api.ccwu.cc/dashboard
             icon: fas fa-link
             description: ""
           - name: 星驰API公益站
             url: https://xingchiapi.com/dashboard
+            icon: fas fa-link
+            description: ""
+          - name: Fuli
+            url: https://apifuli.com/dashboard
+            icon: fas fa-link
+            description: ""
+          - name: ZZ公益站
+            url: https://zz.7myz.cn/dashboard
+            icon: fas fa-link
+            description: ""
+          - name: 少十元
+            url: https://shaoshiyuan.xyz/dashboard/overview
             icon: fas fa-link
             description: ""
           - name: Moniker
@@ -435,14 +443,6 @@ categories:
             description: ""
           - name: AnyRouter | Claude Code 共享平台
             url: https://docs.anyrouter.top/
-            icon: fas fa-link
-            description: ""
-          - name: Fuli
-            url: https://apifuli.com/dashboard
-            icon: fas fa-link
-            description: ""
-          - name: ZZ公益站
-            url: https://zz.7myz.cn/dashboard
             icon: fas fa-link
             description: ""
           - name: 66API
