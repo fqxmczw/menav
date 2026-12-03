@@ -397,8 +397,16 @@ categories:
             url: https://discovery.intern-ai.org.cn/chat?lang=zh-CN
             icon: fas fa-link
             description: ""
+          - name: OmniAi
+            url: https://sub.omniai.cc/dashboard
+            icon: fas fa-link
+            description: ""
           - name: 少十元
             url: https://shaoshiyuan.xyz/dashboard/overview
+            icon: fas fa-link
+            description: ""
+          - name: 港湾 API
+            url: https://ee66api.ccwu.cc/dashboard
             icon: fas fa-link
             description: ""
           - name: 星驰API公益站
