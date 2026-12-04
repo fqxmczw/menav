@@ -377,14 +377,6 @@ categories:
             url: https://agentrouter.org/console
             icon: fas fa-link
             description: ""
-          - name: 「林夕」公益站
-            url: https://k40.shengqainbang.cn/dashboard
-            icon: fas fa-link
-            description: ""
-          - name: 福利站
-            url: https://apikey.casa/dashboard
-            icon: fas fa-link
-            description: ""
           - name: FreeGG
             url: https://freegg.app/dashboard/models
             icon: fas fa-link
@@ -395,6 +387,10 @@ categories:
             description: ""
           - name: 书生·端砚 Intern InkStone
             url: https://discovery.intern-ai.org.cn/chat?lang=zh-CN
+            icon: fas fa-link
+            description: ""
+          - name: 雍和AI
+            url: https://a.12300.top/dashboard
             icon: fas fa-link
             description: ""
           - name: OmniAi
@@ -411,6 +407,14 @@ categories:
             description: ""
           - name: Fuli
             url: https://apifuli.com/dashboard
+            icon: fas fa-link
+            description: ""
+          - name: 福利站
+            url: https://apikey.casa/dashboard
+            icon: fas fa-link
+            description: ""
+          - name: 「林夕」公益站
+            url: https://k40.shengqainbang.cn/dashboard
             icon: fas fa-link
             description: ""
           - name: ZZ公益站
