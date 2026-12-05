@@ -377,6 +377,10 @@ categories:
             url: https://agentrouter.org/console
             icon: fas fa-link
             description: ""
+          - name: Any Router
+            url: https://anyrouter.top/dashboard/overview
+            icon: fas fa-link
+            description: ""
           - name: FreeGG
             url: https://freegg.app/dashboard/models
             icon: fas fa-link
@@ -443,10 +447,6 @@ categories:
             description: ""
           - name: Agent Router
             url: https://ps.air-outer.com/console
-            icon: fas fa-link
-            description: ""
-          - name: AnyRouter | Claude Code 共享平台
-            url: https://docs.anyrouter.top/
             icon: fas fa-link
             description: ""
           - name: 66API
