@@ -385,6 +385,10 @@ categories:
             url: https://freegg.app/dashboard/models
             icon: fas fa-link
             description: ""
+          - name: OpenMinds 公益站
+            url: https://openminds.one/dashboard
+            icon: fas fa-link
+            description: ""
           - name: Hiyo Free
             url: https://free.hiyo.top/dashboard
             icon: fas fa-link
