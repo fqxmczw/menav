@@ -457,6 +457,10 @@ categories:
             url: https://66api.live/overview
             icon: fas fa-link
             description: ""
+          - name: Ninek中转
+            url: https://ninek.eu.cc/relay
+            icon: fas fa-link
+            description: ""
       - name: 工具
         icon: fas fa-folder
         path:
