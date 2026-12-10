@@ -232,6 +232,10 @@ categories:
             url: https://z-lib.sk/
             icon: fas fa-link
             description: ""
+          - name: 第一届“顺丰杯”全国大学生数智物流与供应链实践创新大赛
+            url: https://sfcup.szu.edu.cn/
+            icon: fas fa-link
+            description: ""
       - name: 查找文献
         icon: fas fa-folder
         path:
