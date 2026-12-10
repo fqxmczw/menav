@@ -385,6 +385,10 @@ categories:
             url: https://freegg.app/dashboard/models
             icon: fas fa-link
             description: ""
+          - name: dudu公益站
+            url: https://wududu.edu.kg/dashboard/models
+            icon: fas fa-link
+            description: ""
           - name: OpenMinds 公益站
             url: https://openminds.one/dashboard
             icon: fas fa-link
@@ -403,10 +407,6 @@ categories:
             description: ""
           - name: OmniAi
             url: https://sub.omniai.cc/dashboard
-            icon: fas fa-link
-            description: ""
-          - name: 港湾 API
-            url: https://ee66api.ccwu.cc/dashboard
             icon: fas fa-link
             description: ""
           - name: 星驰API公益站
