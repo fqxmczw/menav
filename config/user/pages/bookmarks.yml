@@ -401,6 +401,10 @@ categories:
             url: https://free.hiyo.top/dashboard
             icon: fas fa-link
             description: ""
+          - name: 社会你鸟人
+            url: https://birdman.us.ci/dashboard/models
+            icon: fas fa-link
+            description: ""
           - name: 书生·端砚 Intern InkStone
             url: https://discovery.intern-ai.org.cn/chat?lang=zh-CN
             icon: fas fa-link
