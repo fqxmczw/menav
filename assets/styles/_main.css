@@ -218,3 +218,12 @@
   opacity: 1;
   visibility: visible;
 }
+
+main.content {
+  background-image: var(--content-bg-ambient);
+  background-attachment: local;
+}
+
+.sidebar-footer {
+  font-size: 0.78rem;
+}

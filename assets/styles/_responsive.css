@@ -1,7 +1,7 @@
 /* 响应式设计 */
 @media (max-width: 1200px) {
   .welcome-section {
-    padding: 0 var(--spacing-lg);
+    padding: 0 0.25rem;
     margin-bottom: 2rem;
   }
 
@@ -190,7 +190,7 @@
 
   /* 欢迎区域样式 */
   .welcome-section {
-    padding: 0 1rem;
+    padding: 0 0.25rem;
     margin-top: 1rem;
     /* 增加顶部间距 */
   }
@@ -201,7 +201,7 @@
   }
 
   .welcome-section h2 {
-    font-size: 1.5rem;
+    font-size: clamp(1.5rem, 2.4vw, 1.9rem);
   }
 
   .welcome-section h3 {
@@ -283,6 +283,10 @@
     max-width: 100%;
   }
 
+  .site-card .site-card-content h3:last-child {
+    margin-bottom: 0;
+  }
+
   .site-card p {
     font-size: 0.9rem;
     line-height: 1.4;
@@ -315,7 +319,7 @@
 
 @media (max-width: 480px) {
   .welcome-section {
-    padding: 0 1rem;
+    padding: 0 0.25rem;
     margin-bottom: 1rem;
   }
 
@@ -383,6 +387,10 @@
     max-width: 100%;
   }
 
+  .site-card .site-card-content h3:last-child {
+    margin-bottom: 0;
+  }
+
   .site-card p {
     font-size: 0.9rem;
     line-height: 1.2;
@@ -441,11 +449,27 @@
     max-width: 100%;
   }
 
+  .site-card .site-card-content h3:last-child {
+    margin-bottom: 0;
+  }
+
   .site-card p {
     font-size: 0.9rem;
     line-height: 1.15;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+}
+
+@media (max-width: 768px) {
+  .search-shortcut-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  main.content {
+    padding-bottom: calc(6rem + env(safe-area-inset-bottom));
   }
 }

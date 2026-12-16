@@ -18,10 +18,10 @@
 /* 分类切换按钮 */
 .category-toggle {
   position: fixed;
-  bottom: 5rem;
-  right: var(--spacing-xl);
-  width: 2.5rem;
-  height: 2.5rem;
+  bottom: 4.75rem;
+  right: 1.5rem;
+  width: 2.6rem;
+  height: 2.6rem;
   border-radius: var(--radius-lg);
   background: var(--surface-frosted);
   border: 1px solid var(--border-color);
@@ -35,7 +35,7 @@
   transition: all var(--transition-normal);
   transition-timing-function: var(--transition-bounce);
   z-index: 100;
-  box-shadow: 0 4px 16px var(--shadow-color);
+  box-shadow: var(--shadow-floating), var(--card-inner-highlight);
 }
 
 .category-toggle:hover {
@@ -65,8 +65,8 @@
   --search-hint-right: 1.6rem;
   background: var(--surface-frosted);
   border: 1px solid var(--border-color);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-radius: var(--radius-lg);
   box-shadow: 0 4px 16px var(--shadow-color);
   transition:
@@ -127,7 +127,7 @@
 
 .search-box input:focus {
   outline: none;
-  background-color: var(--surface-muted);
+  background-color: transparent;
   box-shadow: none;
 }
 
@@ -278,7 +278,7 @@
 }
 
 .search-engine-option.active {
-  background-color: var(--secondary-bg);
+  background-color: var(--accent-surface-soft);
   color: var(--text-bright);
 }
 
@@ -303,4 +303,28 @@
 
 .search-engine-option-label {
   font-size: 0.95rem;
+}
+
+.search-box {
+  box-shadow: var(--shadow-floating), var(--card-inner-highlight);
+}
+
+.search-box:focus-within {
+  border-color: var(--accent-border-subtle);
+  box-shadow:
+    0 0 0 3px var(--accent-glow-subtle),
+    var(--shadow-floating);
+}
+
+.search-engine-dropdown {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-floating), var(--card-inner-highlight);
+}
+
+.search-shortcut-hint {
+  border-radius: 6px;
+  background: var(--surface-frosted);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.08);
+  font-size: 0.72rem;
 }

@@ -10,6 +10,10 @@
   /* Mobile first: stack vertically */
   gap: var(--spacing-xl);
   margin-bottom: var(--spacing-xl);
+  width: 100%;
+  max-width: var(--page-max-width);
+  margin-left: auto;
+  margin-right: auto;
 }
 
 @media (min-width: 992px) {
@@ -40,66 +44,63 @@
 .dashboard-welcome {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-md);
+  gap: 0.35rem;
 }
 
 .welcome-title {
-  font-size: 3.5rem;
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
   font-family: var(--font-heading, var(--font-body, sans-serif));
-  font-weight: 800;
+  font-weight: 700;
   /* Extra Bold */
   font-style: normal;
   /* Remove italic */
-  text-transform: uppercase;
+  text-transform: none;
   /* Pop Style */
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
   /* Tight spacing */
-  color: var(--text-color);
+  color: var(--text-bright);
   /* Use primary text color, accent reserved for highlights */
-  line-height: 0.95;
+  line-height: 1.15;
   margin: 0;
-  padding-left: var(--spacing-xl);
-  /* Shift right */
+  padding-left: 0;
 }
 
 .welcome-subtitle {
-  font-size: 0.9rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--accent-color);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--text-muted);
   /* Accent color for subtitle */
   font-weight: 600;
-  margin-top: 1rem;
-  padding-left: var(--spacing-xl);
+  margin-top: 0.35rem;
+  padding-left: 0;
   opacity: 0.9;
 }
 
 @media (min-width: 768px) {
   .welcome-title {
-    font-size: 3.5rem;
-    padding-left: 2rem;
-    /* Reduced from 5rem */
+    font-size: clamp(2rem, 3.2vw, 2.75rem);
+    padding-left: 0;
   }
 
   .welcome-subtitle {
-    font-size: 1.125rem;
-    padding-left: 2rem;
+    font-size: 0.95rem;
+    padding-left: 0;
   }
 }
 
 /* Clock Card - Apple Style: Flat + Soft Shadow */
 .dashboard-clock-card {
   position: relative;
-  background-color: var(--card-bg-gradient-1);
-  /* Solid color, no gradient needed for flat look */
-  border: 0.5px solid var(--border-color);
+  background: linear-gradient(145deg, var(--card-bg-gradient-1), var(--card-bg-gradient-2));
+  border: 1px solid var(--border-color);
   /* Very subtle border */
   border-radius: var(--radius-xl);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   flex: 1;
-  box-shadow: 0 8px 24px var(--shadow-color);
+  box-shadow: var(--shadow-card), var(--card-inner-highlight);
   /* Soft, diffused shadow */
   transition:
     transform var(--transition-normal),
@@ -107,11 +108,6 @@
   overflow: hidden;
   padding: var(--spacing-xl);
   /* More padding for spatial luxury */
-}
-
-html.light-theme .dashboard-clock-card {
-  box-shadow: 0 8px 32px var(--dashboard-light-card-shadow);
-  /* Lighter shadow for light mode */
 }
 
 .clock-header {
@@ -133,13 +129,14 @@ html.light-theme .dashboard-clock-card {
 }
 
 .clock-time {
-  font-size: 3.5rem;
+  font-size: clamp(2.5rem, 3.5vw, 3.25rem);
   /* Reduced from 4.5rem to prevent overflow */
   font-weight: 700;
   color: var(--text-bright);
   line-height: 1;
   font-family: var(--font-body);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
 }
 
 .clock-greeting {
@@ -154,7 +151,8 @@ html.light-theme .dashboard-clock-card {
 .clock-week {
   font-size: 0.75rem;
   color: var(--text-muted);
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-subtle);
   padding: 2px 8px;
   border-radius: 12px;
 }
@@ -169,29 +167,26 @@ html.light-theme .dashboard-clock-card {
 /* --- Right Column: Stats / Todo --- */
 .dashboard-stats {
   height: 100%;
-  min-height: 300px;
+  min-height: 230px;
 }
 
 .dashboard-panel {
-  background-color: var(--card-bg-gradient-1);
+  background: linear-gradient(145deg, var(--card-bg-gradient-1), var(--card-bg-gradient-2));
   border: 1px solid var(--border-color);
   border-radius: var(--radius-xl);
   display: flex;
-  height: 310px;
-  /* Increased from 280px to align with clock card better */
+  height: 100%;
+  min-height: 230px;
+  max-height: 280px;
   overflow: hidden;
-  box-shadow: 4px 4px 0px 0px var(--dashboard-block-shadow-dark);
-  transition: box-shadow 0.2s ease;
-}
-
-html.light-theme .dashboard-panel {
-  box-shadow: 4px 4px 0px 0px var(--dashboard-block-shadow-light);
+  box-shadow: var(--shadow-card), var(--card-inner-highlight);
+  transition: box-shadow var(--transition-normal);
 }
 
 .panel-sidebar {
-  width: 4rem;
-  background-color: var(--sidebar-bg);
-  border-right: 4px solid var(--border-color);
+  width: 3.5rem;
+  background-color: var(--surface-subtle);
+  border-right: 1px solid var(--border-color);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -202,23 +197,38 @@ html.light-theme .dashboard-panel {
 
 .panel-static-icon {
   color: var(--text-muted);
-  font-size: 1.5rem;
-  padding: 0.5rem;
+  font-size: 1.05rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .panel-icon-btn {
-  background: none;
-  border: none;
-  color: var(--text-muted);
-  font-size: 1.5rem;
+  background: var(--accent-surface-soft);
+  border: 1px solid var(--border-subtle);
+  color: var(--accent-color);
+  font-size: 1.05rem;
   cursor: pointer;
-  padding: 0.5rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border-radius: var(--radius-md);
-  transition: color 0.2s;
+  transition:
+    color 0.2s,
+    background-color 0.2s,
+    border-color 0.2s,
+    transform 0.2s;
 }
 
 .panel-icon-btn:hover {
-  color: var(--accent-color);
+  color: var(--accent-hover);
+  background: var(--accent-glow-subtle);
+  border-color: var(--accent-border-subtle);
+  transform: scale(1.04);
 }
 
 .panel-content-wrapper {
@@ -231,11 +241,11 @@ html.light-theme .dashboard-panel {
 
 .panel-content {
   flex: 1;
-  padding: var(--spacing-lg);
+  padding: 1.15rem 1.25rem;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-md);
+  gap: 0.4rem;
 }
 
 /* Todo Items */
@@ -243,12 +253,17 @@ html.light-theme .dashboard-panel {
   display: flex;
   align-items: center;
   gap: var(--spacing-md);
-  padding: 4px 0;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-md);
   /* Tighter spacing */
   cursor: pointer;
   transition: opacity 0.2s;
   opacity: 1;
   position: relative;
+}
+
+.todo-item:hover {
+  background: var(--surface-subtle);
 }
 
 .todo-item:hover .todo-delete-btn {
@@ -257,10 +272,10 @@ html.light-theme .dashboard-panel {
 }
 
 .todo-checkbox {
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1.15rem;
+  height: 1.15rem;
   border: 2px solid var(--text-muted);
-  border-radius: var(--radius-sm);
+  border-radius: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -313,6 +328,7 @@ html.light-theme .dashboard-panel {
   align-items: center;
   gap: 0.5rem;
   width: 100%;
+  border-radius: var(--radius-md);
   /* Ensure full width */
   margin-top: auto;
   /* Push to bottom if flex child */
@@ -332,6 +348,7 @@ html.light-theme .dashboard-panel {
 .todo-input:focus {
   outline: none;
   border-bottom-color: var(--accent-color);
+  box-shadow: 0 2px 0 var(--accent-glow-subtle);
 }
 
 .todo-add-btn-small {
@@ -360,12 +377,30 @@ html.light-theme .dashboard-panel {
 
   /* 适当减小欢迎语字号 */
   .welcome-title {
-    font-size: 2.5rem;
-    padding-left: 1rem;
+    font-size: clamp(2rem, 3.2vw, 2.75rem);
+    padding-left: 0;
   }
 
   .welcome-subtitle {
-    padding-left: 1rem;
+    padding-left: 0;
     margin-top: 0.5rem;
   }
+}
+
+.dashboard-clock-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 100% 0%, var(--accent-glow-subtle), transparent 48%);
+  opacity: 0.55;
+}
+
+html.light-theme .dashboard-clock-card::before {
+  opacity: 0.35;
+}
+
+.dashboard-clock-card {
+  background: linear-gradient(145deg, var(--card-bg-gradient-1), var(--card-bg-gradient-2));
+  box-shadow: var(--shadow-card), var(--card-inner-highlight);
 }

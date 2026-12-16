@@ -34,7 +34,9 @@ function toCardViewModel(options: {
   const url = normalizeText(site.url);
   if (!pageId || !title || !url) return null;
 
-  const description = normalizeText(site.description) || extractDomain(url);
+  const rawDescription = normalizeText(site.description);
+  const domain = extractDomain(url);
+  const description = rawDescription;
   const icon = normalizeText(site.icon) || 'fas fa-link';
   const type: CardType = options.type || (normalizeText(site.type) === 'article' ? 'article' : 'site');
   const style = normalizeText(options.style) || normalizeText(site.style);
@@ -72,7 +74,7 @@ function toCardViewModel(options: {
     ...(stars !== undefined ? { stars } : {}),
     ...(forks !== undefined ? { forks } : {}),
     ...(issues !== undefined ? { issues } : {}),
-    searchText: normalizeSearchText(title, description),
+    searchText: normalizeSearchText(title, rawDescription, domain),
   };
 }
 

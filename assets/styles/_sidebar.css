@@ -10,7 +10,8 @@
   top: 0;
   left: 0;
   bottom: 0;
-  box-shadow: 2px 0 10px var(--shadow-color);
+  border-right: 1px solid var(--border-color);
+  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.08);
   z-index: 100;
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
@@ -141,7 +142,7 @@
   /* 在两种状态下都使用绝对定位 */
   right: 1.2rem;
   /* 展开状态下固定在右侧 */
-  top: 60%;
+  top: 50%;
   transform: translateY(-50%);
   /* 垂直居中 */
 }
@@ -630,4 +631,62 @@ body main.content.expanded {
     background-color 0.3s ease,
     margin-left 0.3s ease,
     width 0.3s ease;
+}
+
+/* Visual refinements: navigation and submenu states */
+.sidebar-submenu-panel .submenu-header {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  padding: 0.65rem 0.85rem 0.5rem;
+}
+
+.submenu-item {
+  font-size: 0.9rem;
+}
+
+.submenu-item:hover {
+  transform: translateX(2px);
+}
+
+.nav-item {
+  font-size: 0.94rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+}
+
+.nav-item.active {
+  background-color: var(--accent-surface-soft);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-bright);
+  font-weight: 600;
+}
+
+.nav-item.active::before {
+  content: '';
+  position: absolute;
+  width: 3px;
+  height: 52%;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 0 3px 3px 0;
+  background-color: var(--accent-color);
+}
+
+.nav-item.active i {
+  color: var(--accent-color);
+}
+
+.sidebar.collapsed .nav-item.active::before {
+  display: none;
+}
+
+main.content {
+  padding-bottom: 4rem;
+}
+
+.social-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
 }

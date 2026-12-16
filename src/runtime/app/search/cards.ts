@@ -125,9 +125,14 @@ function createCardFromIndexItem(item: RuntimeSearchIndexItem): HTMLElement {
     faviconUrl: item.faviconUrl,
     forceIconMode: item.forceIconMode,
   });
-  const content = createElement('div', 'site-card-content');
+  const content = createElement(
+    'div',
+    item.description ? 'site-card-content' : 'site-card-content site-card-content-single'
+  );
   content.appendChild(createElement('h3', '', item.title));
-  content.appendChild(createElement('p', '', item.description));
+  if (item.description) {
+    content.appendChild(createElement('p', '', item.description));
+  }
   card.append(iconWrap, content);
   return card;
 }

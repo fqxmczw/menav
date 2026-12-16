@@ -127,9 +127,9 @@ const hasRepoStats = Boolean(
             faviconUrl={faviconUrl}
             forceIconMode={forceIconMode}
           />
-          <div class="site-card-content">
+          <div class:list={['site-card-content', !description && 'site-card-content-single']}>
             <h3>{name}</h3>
-            <p>{description}</p>
+            {description && <p>{description}</p>}
           </div>
         </>
       )}

@@ -86,10 +86,11 @@
 
 .content-page blockquote {
   margin: 0 0 16px;
-  padding: 0 1em;
+  padding: 0.75rem 1.1rem;
   color: var(--text-muted);
-  border-left: 0.25em solid var(--border-color);
-  background-color: transparent;
+  border-left: 3px solid var(--accent-color);
+  background: var(--accent-surface-soft);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
 }
 
 .content-page ul,
@@ -123,13 +124,13 @@
 
 /* Block code (pre) */
 .content-page pre {
-  padding: 16px;
+  padding: 1.1rem 1.25rem;
   overflow: auto;
   font-size: 85%;
   line-height: 1.45;
   /* 代码块背景需要与内容卡片区分开：避免与 card-bg 过于接近 */
   background-color: var(--neutral-code-block-bg);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   margin-top: 0;
   margin-bottom: 16px;
   border: 1px solid var(--border-color);
