@@ -421,6 +421,10 @@ categories:
             url: https://birdman.us.ci/dashboard/models
             icon: fas fa-link
             description: ""
+          - name: hajiminbld
+            url: https://api.hajiminbld.xyz/dashboard/models
+            icon: fas fa-link
+            description: ""
           - name: 书生·端砚 Intern InkStone
             url: https://discovery.intern-ai.org.cn/chat?lang=zh-CN
             icon: fas fa-link
