@@ -7,39 +7,38 @@
 </div>
 
 [![License](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](https://www.gnu.org/licenses/agpl-3.0.html)
-[![GitHub stars](https://img.shields.io/github/stars/rbetree/menav)](https://github.com/rbetree/menav/stargazers)
-[![GitHub forks](https://img.shields.io/github/forks/rbetree/menav)](https://github.com/rbetree/menav/network/members)
+[![GitHub stars](https://img.shields.io/github/stars/fqxmczw/menav)](https://github.com/fqxmczw/menav/stargazers)
+[![GitHub Pages 部署](https://github.com/fqxmczw/menav/actions/workflows/deploy.yml/badge.svg)](https://github.com/fqxmczw/menav/actions/workflows/deploy.yml)
 
-📋 静态一键部署 | ⚡ 自动化构建 | 🔖 支持书签导入
+**[打开导航站](https://fqxmczw.github.io/menav/)** · [快速开始](#快速开始) · [部署方式](#部署方式) · [路线图](ROADMAP.md)
 
-> MeNav 是一个轻量级、高度可定制的个人导航网站生成器，让您轻松创建属于自己的导航主页。无需数据库和后端服务，完全静态部署，支持一键 Fork 部署到 GitHub Pages，还可以从浏览器书签一键导入网站。配合 [MarksVault](https://github.com/rbetree/MarksVault) 浏览器扩展，可将书签 HTML 推送到仓库的 `bookmarks/` 目录， MeNav 会自动导入并重新构建站点。
+本站基于 [rbetree/menav](https://github.com/rbetree/menav) 定制，用 Astro 将 YAML 书签、项目列表、RSS 文章和 Markdown 内容打包成静态网站。推送到 `main` 后，GitHub Actions 自动构建并发布到 GitHub Pages。
 
-如果觉得项目有用，欢迎 Star/Fork 支持，谢谢！
+## 导航站入口
 
-[直接开始部署>>](#部署方式)
+| 页面 | 访问内容 |
+| --- | --- |
+| [书签](https://fqxmczw.github.io/menav/?page=bookmarks) | 首页、分类书签、山景时钟和桌面待办 |
+| [项目](https://fqxmczw.github.io/menav/?page=projects) | GitHub 仓库与贡献热力图 |
+| [文章](https://fqxmczw.github.io/menav/?page=articles) | RSS 文章和订阅来源 |
+| [关于](https://fqxmczw.github.io/menav/?page=content) | 站点介绍与使用说明 |
+
+分享某个分类时，先在侧栏点选分类，再复制地址栏中的完整链接。页面 ID 来自 [站点配置](config/user/site.yml) 的 `navigation[].id`，分类位置由链接末尾的 `#` 片段指定。
 
 ## 预览
-
-[在线访问](https://rbetree.github.io/menav/)
 
 <p align="center">
   <img src="assets/preview_light.png" alt="明亮主题预览" width="48%">
   <img src="assets/preview_dark.png" alt="黑暗主题预览" width="48%">
 </p>
 
-## 特点
+## 使用导航站
 
-- 简洁美观的响应式布局设计
-- 集成外部搜索引擎
-- 分类展示网站链接
-- 模块化配置
-- 支持从浏览器导入书签
-- 支持2-4层级的多层级嵌套结构
-- 与 [MarksVault](https://github.com/rbetree/MarksVault) 浏览器扩展集成，支持自动推送书签 HTML 文件
-- 可部署到GitHub Pages或任何类似的CI/CD服务
-
-> 历史更新记录已迁移至 [`CHANGELOG.md`](CHANGELOG.md)，README 不再维护该部分。
-
+- **搜索**　按 `Ctrl + K` 或 `⌘ + K` 聚焦搜索框。可按名称、拼音或域名查找书签，按 `Esc` 清空搜索。打开搜索引擎菜单后，用方向键选择，按回车确认。
+- **书签**　点击卡片在新标签页打开链接。没有填写描述时，卡片仅显示图标和名称。站点图标加载期间会显示名称首字。
+- **分类**　点击标题或聚焦后按回车、空格展开和收起。顶部双箭头可批量操作当前页的分类。手机上点左上角菜单可快速跳转。
+- **待办**　桌面首页点击加号添加任务，按回车保存，按 `Esc` 关闭输入框。勾选后更新完成数。待办保存在当前浏览器的本地存储中。
+- **主题与动效**　本站默认跟随系统主题，点击右上角按钮可切换日景与夜景。系统开启“减少动态效果”时，页面切换和分类折叠会直接完成。
 
 ## 技术栈
 
@@ -47,7 +46,7 @@
 - HTML5 + CSS3
 - JavaScript (原生)
 - YAML 模块化配置
-- Google Favicon API + Font Awesome 图标
+- Google Favicon API 与随站点构建的 Font Awesome 6 图标字体
 
 运行环境要求：Node.js `22.12+`，包管理器继续使用 npm。
 
@@ -59,6 +58,7 @@ menav/
 ├── scripts/    # 构建、开发、同步、检查脚本
 ├── config/     # 模块化配置
 ├── assets/     # 静态资源
+├── public/     # 日景和夜景 WebP 图片及构建时生成的资源
 ├── bookmarks/  # 书签导入相关
 └── dist/       # 构建产物
 ```
@@ -85,7 +85,7 @@ menav/
 1. 克隆仓库
 
 ```bash
-git clone https://github.com/rbetree/menav.git
+git clone https://github.com/fqxmczw/menav.git
 cd menav
 ```
 
@@ -233,7 +233,7 @@ npm run format
 - GitHub Actions工作流不会自动运行
 - 您需要手动触发构建流程:
   - 进入 Actions 标签页
-  - 选择左侧的 "Build and Deploy" 工作流
+  - 选择左侧的 "Build and Deploy Site" 工作流
   - 点击 "Run workflow" 按钮
 
 </details>
@@ -416,6 +416,6 @@ MeNav 支持从浏览器导出的 HTML 书签文件导入站点配置，快速�
 
 完整说明请直接看：[`bookmarks/README.md`](bookmarks/README.md)（以该文档为准）。
 
-## Star-History
+## 图片来源
 
-[![Star History Chart](https://api.star-history.com/svg?repos=rbetree/menav&type=Date)](https://www.star-history.com/#rbetree/menav&Date)
+时钟背景取自 Unsplash，已裁剪并压缩为随站点发布的 WebP 图片。[日间山谷原图](https://images.unsplash.com/photo-1464822759023-fed622ff2c3b) · [星空雪山原图](https://images.unsplash.com/photo-1519681393784-d120267933ba)
