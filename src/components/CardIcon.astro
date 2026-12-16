@@ -45,7 +45,7 @@ const onError = fallback
   {
     src ? (
       <div class="icon-container">
-        <i class="fas fa-circle-notch fa-spin icon-placeholder" aria-hidden="true" />
+        <span class="icon-placeholder">{Array.from(name.trim())[0]}</span>
         <img
           class="favicon-icon"
           src={src}
@@ -54,7 +54,11 @@ const onError = fallback
           onload="this.classList.add('loaded'); this.previousElementSibling.classList.add('hidden');"
           onerror={onError}
         />
-        <i class:list={[icon, 'icon-fallback']} aria-hidden="true" />
+        {icon === 'fas fa-link' ? (
+          <span class="icon-fallback">{Array.from(name.trim())[0]}</span>
+        ) : (
+          <i class:list={[icon, 'icon-fallback']} aria-hidden="true" />
+        )}
       </div>
     ) : (
       <i class:list={[icon, 'site-icon']} aria-hidden="true" />

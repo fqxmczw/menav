@@ -12,21 +12,25 @@
   opacity: 1;
   box-shadow: var(--shadow-card), var(--card-inner-highlight);
   border: 1px solid var(--border-color);
-  transition:
-    background var(--transition-normal),
-    box-shadow var(--transition-normal);
 }
 
-.category:hover {
-  box-shadow: var(--shadow-card-hover), var(--card-inner-highlight);
+.category-level-1,
+.category.search-section {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  margin-bottom: 2rem;
 }
 
 /* 分类标题容器 */
 .category-header {
   border-radius: var(--radius-md);
   padding: 0.4rem;
-  margin: -0.4rem -0.4rem 0.8rem -0.4rem;
-  transition: all var(--transition-normal);
+  margin: -0.4rem -0.4rem 0.4rem;
+  transition:
+    background-color var(--transition-fast),
+    margin-bottom var(--transition-normal);
 }
 
 /* 标题前图标固定宽度：避免不同图标宽度导致标题文本不对齐 */
@@ -41,7 +45,9 @@
 /* 分组标题容器：与分类保持一致的悬浮动效基础 */
 .group-header {
   border-radius: var(--radius-md);
-  transition: all var(--transition-normal);
+  transition:
+    background-color var(--transition-fast),
+    margin-bottom var(--transition-normal);
 }
 
 /* 仅可折叠的标题显示交互态 */
@@ -51,31 +57,18 @@
   user-select: none;
 }
 
-.category-header[data-toggle='category']:hover {
-  transform: translateY(-2px);
-  background: var(--hierarchy-hover-bg);
-}
-
-.group-header[data-toggle='group']:hover {
-  transform: translateY(-2px);
-  background: var(--hierarchy-hover-bg);
-}
-
-.category-header[data-toggle='category']:active {
-  transform: translateY(0);
-}
-
-.group-header[data-toggle='group']:active {
-  transform: translateY(0);
+[data-toggle='category']:hover,
+[data-toggle='group']:hover {
+  background: var(--accent-surface-soft);
 }
 
 .category h2 {
-  font-size: 1.08rem;
+  font-size: 1.18rem;
   margin-bottom: 0;
   color: var(--text-bright);
   display: flex;
   align-items: center;
-  gap: 0.8rem;
+  gap: 0.6rem;
   letter-spacing: 0.3px;
   transition: color 0.3s ease;
 }
@@ -110,52 +103,25 @@
   margin: 0;
 }
 
-/* 嵌套层级指示线 (Hierarchy Indicator A) */
-.category-level-2::before,
-.category-level-3::before,
-.group-level-3::before,
-.category-level-4::before,
-.group-level-4::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background-color: var(--border-color);
-  opacity: 0.6;
-}
-
-/* 层级2: 子分类 */
-.category-level-2 {
-  margin-top: 0;
-  margin-bottom: 0;
-  padding-left: 1rem;
-  border-left: none;
-  position: relative;
-}
-
 /* 层级2: 标题样式 */
 .category-level-2 .category-header {
-  margin: 0 -0.5rem 1rem -0.5rem;
-  padding: 0.5rem;
-  background: none;
+  margin: 0 -0.4rem 0.55rem;
+  padding: 0.35rem 0.4rem;
   border-radius: var(--radius-md);
 }
 
 .category-level-2 .category-header h3 {
-  font-size: 1.1rem;
+  font-size: 0.95rem;
   font-weight: 600;
-  color: var(--text-bright);
+  color: var(--nav-item-color);
   display: flex;
   align-items: center;
-  gap: 0.8rem;
+  gap: 0.6rem;
 }
 
 .category-level-2 .category-header h3 > i {
-  color: var(--accent-color);
-  font-size: 1.2rem;
-  opacity: 0.9;
+  color: var(--text-muted);
+  font-size: 0.88rem;
 }
 
 /* 层级3: 分组 */
@@ -273,7 +239,7 @@
 .category:not(.collapsed) > .category-header .toggle-icon i,
 .group:not(.collapsed) > .group-header .toggle-icon i {
   transform: rotate(180deg);
-  color: var(--text-bright);
+  color: var(--text-muted);
 }
 
 .category-header[data-toggle='category']:hover .toggle-icon i,
@@ -281,44 +247,34 @@
   color: var(--accent-color);
 }
 
-/* 分类/分组折叠图标：桌面端默认隐藏，悬停/收起时显示，避免按钮过多 */
-@media (hover: hover) and (pointer: fine) {
-  .category-header .toggle-icon,
-  .group-header .toggle-icon {
-    opacity: 0;
-    transition: opacity 0.2s ease;
-  }
-
-  .category-header[data-toggle='category']:hover .toggle-icon,
-  .category.collapsed > .category-header .toggle-icon,
-  .group-header[data-toggle='group']:hover .toggle-icon,
-  .group.collapsed > .group-header .toggle-icon {
-    opacity: 1;
-  }
+.category-header .toggle-icon,
+.group-header .toggle-icon {
+  opacity: 0.65;
+  transition: opacity var(--transition-fast);
+}
+:is(.category-header, .group-header):is(:hover, :focus-visible) .toggle-icon {
+  opacity: 1;
 }
 
 /* 展开/折叠动画 */
 .category-content,
 .group-content {
   overflow: visible;
-  transition:
-    max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-    opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  max-height: 5000px;
+  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   opacity: 1;
 }
 
-.category.collapsed .category-content,
-.group.collapsed .group-content {
+.category.collapsed > .category-content,
+.group.collapsed > .group-content {
   overflow: hidden;
-  max-height: 0;
+  height: 0;
   opacity: 0;
   margin-top: 0;
 }
 
 /* 收起状态下调整header的下边距 */
 .category.collapsed > .category-header {
-  margin-bottom: -0.5rem;
+  margin-bottom: -0.4rem;
 }
 
 .category-level-2.collapsed > .category-header {
@@ -382,15 +338,11 @@
   margin-top: 0;
   gap: 0.85rem;
   /* 保持与顶层一致的网格布局 */
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
 }
 
 /* 响应式设计 - 嵌套结构 */
 @media (max-width: 768px) {
-  .category-level-2 {
-    padding-left: 0.75rem;
-  }
-
   .group-level-3,
   .category-level-3 {
     padding-left: 0.75rem;
@@ -423,56 +375,4 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--spacing-sm);
   }
-}
-
-@media (max-width: 480px) {
-  .category {
-    margin-left: 0.5rem;
-    margin-right: 0.5rem;
-    padding: 1rem;
-  }
-
-  .category-level-2,
-  .group-level-3,
-  .category-level-3 {
-    margin-left: 0;
-    padding-left: 0.75rem;
-    width: 100%;
-  }
-
-  .group-level-4,
-  .category-level-4 {
-    margin-left: 0;
-    padding-left: 0.75rem;
-    width: 100%;
-  }
-
-  .category-level-2 .sites-grid,
-  .group-level-3 .sites-grid,
-  .category-level-3 .sites-grid,
-  .group-level-4 .sites-grid,
-  .category-level-4 .sites-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.5rem;
-  }
-}
-
-.category-level-2::before,
-.category-level-3::before,
-.group-level-3::before,
-.category-level-4::before,
-.group-level-4::before {
-  border-radius: var(--radius-full);
-  transition:
-    opacity var(--transition-fast),
-    background-color var(--transition-fast);
-}
-
-.category-level-2:hover::before,
-.category-level-3:hover::before,
-.group-level-3:hover::before,
-.category-level-4:hover::before,
-.group-level-4:hover::before {
-  opacity: 0.95;
-  background-color: var(--accent-color);
 }

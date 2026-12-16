@@ -45,7 +45,7 @@ module.exports = function initUi(state: RuntimeState, dom: RuntimeDom): RuntimeU
   const themeIconElement = themeIcon;
 
   const SUBMENU_PANEL_VISIBLE_CLASS = 'submenu-panel-visible';
-  const SIDEBAR_LAYOUT_TRANSITION_MS = 300;
+  const SIDEBAR_LAYOUT_TRANSITION_MS = 230;
   let submenuPanelRevealTimer: number | null = null;
 
   // 移除预加载类，允许 CSS 过渡效果
@@ -159,6 +159,10 @@ module.exports = function initUi(state: RuntimeState, dom: RuntimeDom): RuntimeU
 
   function revealSubmenuPanelAfterSidebarTransition(): void {
     clearSubmenuPanelRevealTimer();
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      showSubmenuPanelImmediately();
+      return;
+    }
     submenuPanelRevealTimer = window.setTimeout(() => {
       if (!state.isSidebarCollapsed && !sidebarElement.classList.contains('collapsed')) {
         sidebarElement.classList.add(SUBMENU_PANEL_VISIBLE_CLASS);
@@ -264,6 +268,8 @@ module.exports = function initUi(state: RuntimeState, dom: RuntimeDom): RuntimeU
     state.isSidebarOpen = !state.isSidebarOpen;
     sidebarElement.classList.toggle('active', state.isSidebarOpen);
     overlayElement.classList.toggle('active', state.isSidebarOpen);
+    menuToggleElement.setAttribute('aria-expanded', String(state.isSidebarOpen));
+    if (state.isSidebarOpen) sidebarElement.querySelector<HTMLElement>('.nav-item.active')?.focus();
   }
 
   // 移动端：搜索框常驻显示（CSS 控制），无需“搜索面板”开关；点击仅聚焦输入框
@@ -294,6 +300,11 @@ module.exports = function initUi(state: RuntimeState, dom: RuntimeDom): RuntimeU
   // 全局快捷键：Ctrl/Cmd + K 聚焦搜索
   document.addEventListener('keydown', (e: KeyboardEvent) => {
     const key = (e.key || '').toLowerCase();
+    if (key === 'escape' && state.isSidebarOpen) {
+      closeAllPanels();
+      menuToggleElement.focus();
+      return;
+    }
     if (key !== 'k') return;
     if ((!e.ctrlKey && !e.metaKey) || e.altKey) return;
 
@@ -306,6 +317,7 @@ module.exports = function initUi(state: RuntimeState, dom: RuntimeDom): RuntimeU
 
     e.preventDefault();
 
+    closeAllPanels();
     searchInputElement.focus();
   });
 
@@ -316,6 +328,9 @@ module.exports = function initUi(state: RuntimeState, dom: RuntimeDom): RuntimeU
       searchContainerElement.classList.remove('active');
       overlayElement.classList.remove('active');
       state.isSidebarOpen = false;
+      menuToggleElement.setAttribute('aria-expanded', 'false');
+      sidebarElement.classList.toggle('collapsed', state.isSidebarCollapsed);
+      contentElement.classList.toggle('expanded', state.isSidebarCollapsed);
       if (state.isSidebarCollapsed) {
         hideSubmenuPanelImmediately();
       } else {

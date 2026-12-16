@@ -4,7 +4,8 @@ const highlightSearchTerm = require('./highlight.ts') as (
   card: HTMLElement,
   searchTerm: string
 ) => void;
-const { SELECTORS, qsa } = require('../../dom/selectors.ts') as typeof import('../../dom/selectors');
+const { SELECTORS, qsa } =
+  require('../../dom/selectors.ts') as typeof import('../../dom/selectors');
 
 type SearchResultsUiOptions = {
   state: RuntimeState;
@@ -29,6 +30,7 @@ function showSearchResults(options: SearchResultsUiOptions): void {
   const hasResults = matchedItems.length > 0;
 
   requestAnimationFrame(() => {
+    if (!state.isSearchActive) return;
     try {
       searchSections.forEach((section: HTMLElement) => {
         try {
@@ -79,6 +81,8 @@ function showSearchResults(options: SearchResultsUiOptions): void {
       }
 
       if (state.currentPageId !== 'search-results') {
+        const content = searchResultsPageElement.closest('main');
+        if (content) content.scrollTop = 0;
         state.currentPageId = 'search-results';
         if (!state.pages) state.pages = qsa(SELECTORS.page);
         state.pages.forEach((page: HTMLElement) => {
@@ -97,4 +101,3 @@ function showSearchResults(options: SearchResultsUiOptions): void {
 module.exports = {
   showSearchResults,
 };
-

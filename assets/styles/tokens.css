@@ -7,8 +7,8 @@
    ============================================ */
 
 :root {
-  --sidebar-width: 240px;
-  --sidebar-collapsed-width: 60px;
+  --sidebar-width: 224px;
+  --sidebar-collapsed-width: 68px;
   --app-height: 100vh;
 
   /* 字体 token 由配置注入时覆盖；这里保留运行时兜底。 */
@@ -35,8 +35,8 @@
   --radius-full: 9999px;
 
   /* Motion System */
-  --transition-fast: 0.2s ease;
-  --transition-normal: 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.23s cubic-bezier(0.25, 1, 0.5, 1);
   --transition-slow: 0.5s cubic-bezier(0.25, 1, 0.5, 1);
   --transition-bounce: cubic-bezier(0.175, 0.885, 0.32, 1.275);
 

@@ -58,9 +58,13 @@ function createCardIcon(options: IconRenderOptions): HTMLElement {
   }
 
   const container = createElement('div', 'icon-container');
-  const placeholder = createElement('i', 'fas fa-circle-notch fa-spin icon-placeholder');
+  const initial = Array.from(options.name.trim())[0];
+  const placeholder = createElement('span', 'icon-placeholder', initial);
   const img = createElement('img', 'favicon-icon') as HTMLImageElement;
-  const fallback = createElement('i', `${options.icon || 'fas fa-link'} icon-fallback`);
+  const fallback =
+    !options.icon || options.icon === 'fas fa-link'
+      ? createElement('span', 'icon-fallback', initial)
+      : createElement('i', options.icon + ' icon-fallback');
 
   placeholder.setAttribute('aria-hidden', 'true');
   fallback.setAttribute('aria-hidden', 'true');

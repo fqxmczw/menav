@@ -14,8 +14,13 @@ async function waitForMenav(page) {
 }
 
 async function openPage(page, baseUrl, pathAndQuery = '/') {
+  // 等待本页索引下载结束，避免下一次导航取消空闲时发起的请求。
+  const index = page.waitForResponse(baseUrl + '/search-index.json', { timeout: 5000 });
   await page.goto(`${baseUrl}${pathAndQuery}`, { waitUntil: 'domcontentloaded' });
   await waitForMenav(page);
+  const response = await index;
+  assert.ok(response.ok());
+  assert.equal(await response.finished(), null);
 }
 
 function parseRgba(input) {
@@ -187,6 +192,16 @@ async function runDomThemeSearchContract(page, baseUrl) {
     const themeButton = document.querySelector('.theme-toggle');
     const search = document.querySelector('#search');
 
+    // 系统主题可能为浅色。先切换到深色，再验证浅色主题的样式和持久化。
+    if (document.documentElement.classList.contains('light-theme')) {
+      themeButton?.click();
+      if (
+        document.documentElement.classList.contains('light-theme') ||
+        localStorage.getItem('theme') !== 'dark'
+      ) {
+        throw new Error('深色主题切换或保存失败');
+      }
+    }
     themeButton?.click();
     await new Promise((resolve) => setTimeout(resolve, 350));
     const htmlHasLight = document.documentElement.classList.contains('light-theme');

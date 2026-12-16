@@ -4,10 +4,28 @@
     padding: 0 0.25rem;
     margin-bottom: 2rem;
   }
-
-  .category {
-    max-width: 1100px;
-    margin: 0 auto 2.5rem auto;
+}
+@media (max-width: 1000px) {
+  .search-shortcut-hint {
+    display: none;
+  }
+  .search-box input {
+    padding-right: 1.75rem;
+  }
+  .workspace-header {
+    gap: 0.65rem;
+  }
+  .dashboard-welcome {
+    max-width: 25%;
+  }
+}
+@media (min-width: 769px) and (max-width: 920px) {
+  .welcome-subtitle {
+    display: none;
+  }
+  .dashboard-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem;
   }
 }
 
@@ -32,36 +50,37 @@
     box-shadow: 0 4px 16px var(--shadow-color);
   }
 
-  /* 移动端：右下角磁贴与侧边栏按钮磁贴统一风格 */
-  .theme-toggle,
-  .category-toggle {
-    width: var(--mobile-top-button-size);
-    height: var(--mobile-top-button-size);
-    background: var(--surface-frosted);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-lg);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    box-shadow: 0 4px 16px var(--shadow-color);
-    transition: all var(--transition-normal);
-    transition-timing-function: var(--transition-bounce);
+  .workspace-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: calc(env(safe-area-inset-top) + 1rem) 1rem 1rem
+      calc(var(--mobile-top-button-size) + 1.55rem);
+    z-index: 900;
   }
-
-  .theme-toggle:hover,
-  .category-toggle:hover {
-    transform: translateY(-2px);
-    background: var(--surface-frosted-hover);
-    box-shadow: 0 6px 20px var(--shadow-color);
-    color: var(--accent-color);
+  .dashboard-welcome {
+    display: none;
   }
-
-  .theme-toggle:active,
-  .category-toggle:active {
-    transform: translateY(0);
-    box-shadow: 0 2px 8px var(--shadow-color);
+  .workspace-actions,
+  .workspace-header {
+    gap: 0.45rem;
   }
-
+  .workspace-actions button {
+    width: 2.55rem;
+  }
+  .menu-toggle {
+    background: var(--site-card-bg-gradient-1);
+    box-shadow: var(--shadow-card);
+  }
+  .sidebar:not(.active) {
+    visibility: hidden;
+    transition:
+      transform var(--transition-normal),
+      visibility 0s 0.23s;
+  }
   main.content {
+    --content-gutter: 0px;
     margin-left: 0;
     width: 100vw;
     max-width: 100vw;
@@ -137,51 +156,29 @@
     margin-right: 1rem;
   }
 
-  /* 移动端：搜索框常驻显示（与侧边栏按钮同一行，无需“悬浮磁贴”） */
   .search-container {
-    position: fixed;
-    top: var(--spacing-md);
-    top: calc(env(safe-area-inset-top) + var(--spacing-md));
-    /* 给左侧菜单按钮留出空间 */
-    left: calc(var(--spacing-md) + var(--mobile-top-button-size) + var(--spacing-sm));
-    right: var(--spacing-md);
-    left: calc(
-      env(safe-area-inset-left) + var(--spacing-md) + var(--mobile-top-button-size) +
-        var(--spacing-sm)
-    );
-    right: calc(env(safe-area-inset-right) + var(--spacing-md));
-    width: auto;
-    padding: 0;
-    margin-bottom: 0;
-    box-shadow: none;
-    z-index: 900;
+    max-width: none;
   }
-
   .search-box {
     max-width: 100%;
   }
 
   .search-box input {
-    padding: 0.8rem 3rem 0.8rem 1rem;
-    font-size: 0.95rem;
+    padding: 0.6rem 1.65rem 0.6rem 0.8rem;
+    font-size: 1rem;
   }
 
   .search-box::after {
     right: 0.8rem;
   }
 
-  .search-shortcut-hint {
-    right: 1.2rem;
-    font-size: 0.72rem;
-    padding: 0.1rem 0.35rem;
-  }
-
   .search-engine-button {
-    width: 104px;
-    flex: 0 0 104px;
-    padding: 0 0.6rem;
+    flex: 0 0 3.35rem;
+    padding: 0 0.5rem;
   }
-
+  .search-engine-label {
+    display: none;
+  }
   .sidebar .logo h1,
   .sidebar .nav-item span {
     opacity: 1;
@@ -196,6 +193,7 @@
   }
 
   .page {
+    padding-top: 1rem;
     padding-left: 0.15rem;
     padding-right: 0.15rem;
   }
@@ -213,26 +211,26 @@
     color: var(--text-muted);
   }
 
-  /* 移动端分类切换按钮 */
-  .category-toggle {
-    bottom: 4rem;
-    bottom: calc(env(safe-area-inset-bottom) + 4rem);
-    right: 1rem;
-    right: calc(env(safe-area-inset-right) + 1rem);
-  }
-
   /* 移动端：隐藏搜索按钮（未删除，仅隐藏；搜索框常驻） */
   .search-toggle {
     display: none;
   }
 
-  /* 分类样式优化 */
-  .category {
-    margin: 0 auto var(--spacing-lg) auto;
-    padding: var(--spacing-md);
-    width: 100%;
+  .site-card .site-card-content-single h3 {
+    font-size: 0.9rem;
   }
-
+  .site-card.site-card-repo {
+    padding: 0.85rem;
+  }
+  .site-card.site-card-repo .repo-stats {
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .page-template-projects .sites-grid,
+  .page-template-articles .sites-grid,
+  #search-results [data-section='articles'] .sites-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  }
   .sites-grid {
     gap: var(--spacing-sm);
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -295,14 +293,6 @@
     text-overflow: ellipsis;
   }
 
-  /* 在移动端的主题切换按钮 */
-  .theme-toggle {
-    bottom: 1rem;
-    bottom: calc(env(safe-area-inset-bottom) + 1rem);
-    right: 1rem;
-    right: calc(env(safe-area-inset-right) + 1rem);
-  }
-
   .sidebar .submenu {
     margin-left: 1rem;
   }
@@ -321,22 +311,6 @@
   .welcome-section {
     padding: 0 0.25rem;
     margin-bottom: 1rem;
-  }
-
-  .category {
-    margin: 0 auto 1.3rem auto;
-    padding: 0.95rem;
-    width: 100%;
-  }
-
-  .search-container {
-    left: calc(var(--spacing-md) + var(--mobile-top-button-size) + var(--spacing-sm));
-    right: var(--spacing-md);
-    left: calc(
-      env(safe-area-inset-left) + var(--spacing-md) + var(--mobile-top-button-size) +
-        var(--spacing-sm)
-    );
-    right: calc(env(safe-area-inset-right) + var(--spacing-md));
   }
 
   .page {
@@ -401,12 +375,6 @@
 }
 
 @media (max-width: 400px) {
-  .category {
-    padding: 0.85rem;
-    margin: 0 0.05rem 1.2rem 0.05rem;
-    width: calc(100% - 0.1rem);
-  }
-
   .sites-grid {
     gap: 0.4rem;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -462,14 +430,18 @@
   }
 }
 
-@media (max-width: 768px) {
-  .search-shortcut-hint {
-    display: none;
+@media (max-width: 360px) {
+  .workspace-header {
+    padding-right: 0.65rem;
   }
-}
-
-@media (max-width: 768px) {
-  main.content {
-    padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+  .search-box input {
+    padding-left: 0.45rem;
+    padding-right: 1rem;
+  }
+  .search-box::after {
+    right: 0.45rem;
+  }
+  .workspace-actions button {
+    width: 2.3rem;
   }
 }

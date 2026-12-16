@@ -36,9 +36,7 @@ const {
 const site = config.site || {};
 const themeMode = site.theme?.mode || 'dark';
 const favicon = site.favicon || 'menav.svg';
-const fontAwesomeCssUrl =
-  'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css';
-const fontAwesomePreload = `<link rel="preload" href="${fontAwesomeCssUrl}" as="style" onload="this.onload=null;this.rel='stylesheet'" />`;
+const home = pages.find((entry) => entry.data?.isHome)?.data;
 ---
 
 <!doctype html>
@@ -56,11 +54,7 @@ const fontAwesomePreload = `<link rel="preload" href="${fontAwesomeCssUrl}" as="
     <style set:html={fontCss}></style>
     <ThemePreloadScript />
     <link rel="stylesheet" href="./assets/style.css" />
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
-    <Fragment set:html={fontAwesomePreload} />
-    <noscript>
-      <link rel="stylesheet" href={fontAwesomeCssUrl} />
-    </noscript>
+    <link rel="stylesheet" href="./assets/fontawesome/css/all.min.css" />
   </head>
   <body class="loading">
     <div class="layout">
@@ -122,7 +116,31 @@ const fontAwesomePreload = `<link rel="preload" href="${fontAwesomeCssUrl}" as="
       </nav>
 
       <main class="content">
-        <SearchBar />
+        <header class="workspace-header">
+          {
+            home && (
+              <div class="dashboard-welcome">
+                <h1 class="welcome-title">{home.title}</h1>
+                <p class="welcome-subtitle">{home.subtitle}</p>
+              </div>
+            )
+          }
+          <SearchBar />
+          <div class="workspace-actions">
+            <button
+              class="category-toggle"
+              id="category-toggle"
+              aria-label="展开/收起分类"
+              title="展开/收起分类"
+            >
+              <i class="fas fa-angle-double-down"></i>
+            </button>
+
+            <button class="theme-toggle" aria-label="切换主题" title="切换主题">
+              <i class="fas fa-moon"></i>
+            </button>
+          </div>
+        </header>
 
         {
           pages.map((entry) => (
@@ -136,14 +154,6 @@ const fontAwesomePreload = `<link rel="preload" href="${fontAwesomeCssUrl}" as="
           ))
         }
       </main>
-
-      <button class="category-toggle" id="category-toggle" aria-label="展开/收起分类">
-        <i class="fas fa-angle-double-down"></i>
-      </button>
-
-      <button class="theme-toggle" aria-label="切换主题">
-        <i class="fas fa-moon"></i>
-      </button>
     </div>
 
     <RuntimeScripts runtimeConfigJson={runtimeConfigJson} />

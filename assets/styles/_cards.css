@@ -2,7 +2,7 @@
 
 .sites-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
   gap: 0.85rem;
   position: relative;
   z-index: 1;
@@ -32,10 +32,6 @@
   align-items: stretch;
   padding: 1.1rem 1.1rem 1rem;
   gap: 0;
-}
-
-.site-card.site-card-repo:hover {
-  transform: translateY(-2px);
 }
 
 .site-card.site-card-repo .repo-header {
@@ -129,7 +125,7 @@
     var(--site-card-bg-gradient-2)
   );
   border-radius: var(--radius-lg);
-  padding: 0.75rem 0.9rem;
+  padding: 0.82rem 0.95rem;
   text-decoration: none;
   color: inherit;
   transition:
@@ -139,11 +135,9 @@
     border-color var(--transition-normal);
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.8rem;
   text-align: left;
-  backface-visibility: hidden;
-  transform: translateZ(0);
-  will-change: transform;
+  min-width: 0;
   max-width: 100%;
   position: relative;
   box-shadow: var(--shadow-card);
@@ -247,20 +241,31 @@
   -webkit-box-orient: vertical;
 }
 
-.site-card:hover {
-  transform: translateY(-2px);
-  background: var(--site-card-hover-bg);
-  border-color: var(--accent-border-subtle);
-  box-shadow: var(--shadow-card-hover);
+@media (hover: hover) and (pointer: fine) {
+  .site-card:hover {
+    transform: translateY(-3px);
+    background: var(--site-card-hover-bg);
+    border-color: var(--accent-border-subtle);
+    box-shadow: var(--shadow-card-hover);
+  }
+  .site-card:hover .site-card-icon {
+    transform: scale(1.06);
+  }
+}
+.site-card:active {
+  transform: scale(0.98);
+  transition-duration: 80ms;
+}
+.site-card:focus-visible {
+  border-color: var(--accent-color);
 }
 
 .site-card-icon {
   flex-shrink: 0;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.25rem;
+  height: 2.25rem;
   border-radius: 10px;
-  background: var(--surface-subtle);
-  border: 1px solid var(--border-color);
+  background: var(--secondary-bg);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -276,7 +281,6 @@
 }
 
 .site-card:hover .site-card-icon {
-  transform: scale(1.04);
   background-color: var(--accent-surface-soft);
 }
 
@@ -287,8 +291,8 @@
 /* 网站卡片 favicon 图片样式，与图标尺寸保持一致 */
 .site-card .favicon-icon {
   display: inline-block;
-  width: 1.8rem;
-  height: 1.8rem;
+  width: 1.5rem;
+  height: 1.5rem;
   border-radius: var(--radius-sm);
   object-fit: cover;
   transition:
@@ -299,13 +303,13 @@
 .site-card .icon-placeholder,
 .site-card .icon-fallback {
   display: inline-block;
-  width: 1.8rem;
-  height: 1.8rem;
+  width: 1.5rem;
+  height: 1.5rem;
   border-radius: var(--radius-sm);
   flex-shrink: 0;
   vertical-align: middle;
   text-align: center;
-  line-height: 1.8rem;
+  line-height: 1.5rem;
   font-size: 1.5rem;
   transition:
     transform 0.3s ease,
@@ -316,8 +320,8 @@
 /* 确保图标容器在加载过程中保持固定尺寸 */
 .site-card .icon-container {
   display: inline-block;
-  width: 1.8rem;
-  height: 1.8rem;
+  width: 1.5rem;
+  height: 1.5rem;
   position: relative;
   vertical-align: middle;
 }
@@ -333,42 +337,41 @@
   margin-bottom: 0;
 }
 
-/* 优化图标切换动画 */
-.site-card .icon-container .favicon-icon {
+/* Keep a readable initial while an icon is loading or unavailable. */
+.site-card-icon:has(span.icon-placeholder):not(:has(.loaded, i.visible)) {
+  background: color-mix(
+    in srgb,
+    var(--icon-tone, var(--accent-color)) 13%,
+    var(--site-card-bg-gradient-1)
+  );
+}
+.site-card:nth-child(4n + 2) {
+  --icon-tone: light-dark(#087664, #5cdbba);
+}
+.site-card:nth-child(4n + 3) {
+  --icon-tone: light-dark(#99500b, #ffbd79);
+}
+.site-card:nth-child(4n + 4) {
+  --icon-tone: light-dark(#7748b8, #c6a0ff);
+}
+.site-card .icon-container span {
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1;
+  color: var(--icon-tone, var(--accent-color));
+}
+.site-card .icon-container > * {
+  transition: opacity var(--transition-fast);
+}
+.site-card .favicon-icon:not(.loaded),
+.site-card .icon-fallback:not(.visible),
+.site-card .icon-placeholder.hidden {
   opacity: 0;
-  transition: opacity 0.3s ease;
 }
-
-.site-card .icon-container .favicon-icon.loaded {
-  opacity: 1;
-}
-
-.site-card .icon-container .favicon-icon.error {
+.site-card .favicon-icon.error {
   display: none;
-}
-
-.site-card .icon-container .icon-placeholder {
-  opacity: 1;
-  transition: opacity 0.3s ease;
-}
-
-.site-card .icon-container .icon-placeholder.hidden {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.site-card .icon-container .icon-fallback {
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.site-card .icon-container .icon-fallback.visible {
-  opacity: 1;
-}
-
-.site-card:hover .icon-placeholder,
-.site-card:hover .icon-fallback {
-  color: var(--accent-hover);
 }
 
 .site-card-content {
@@ -390,8 +393,8 @@
   font-size: 0.95rem;
   margin-bottom: 0.25rem;
   color: var(--text-bright);
-  font-weight: 600;
-  letter-spacing: 0.3px;
+  font-weight: 550;
+  letter-spacing: 0;
   transition: color 0.3s ease;
   white-space: nowrap;
   overflow: hidden;

@@ -184,7 +184,11 @@ function initSearch(state: RuntimeState, dom: RuntimeDom): RuntimeSearchApi {
       console.error('Error in resetSearch');
     }
   }
-  const debouncedSearch = debounce(performSearch, 300);
+  const debouncedSearch = debounce((value) => {
+    if (state.currentSearchEngine === 'local' && value === searchInputElement.value) {
+      performSearch(value);
+    }
+  }, 150);
 
   searchInputElement.addEventListener('input', (e: Event) => {
     // 只有在选择了本地搜索时，才在输入时实时显示本地搜索结果
@@ -243,34 +247,36 @@ function initSearch(state: RuntimeState, dom: RuntimeDom): RuntimeSearchApi {
     // 设置当前搜索引擎的激活状态及图标
     updateSearchEngineUI();
 
-    // 初始化搜索引擎下拉菜单事件
-    const toggleEngineDropdown = () => {
-      if (!searchEngineDropdown) return;
-      const next = !searchEngineDropdown.classList.contains('active');
-      searchEngineDropdown.classList.toggle('active', next);
-      if (searchBox) {
-        searchBoxElement.classList.toggle('dropdown-open', next);
-      }
-      if (searchEngineToggle) {
-        searchEngineToggle.setAttribute('aria-expanded', String(next));
-      }
-    };
-
-    if (searchEngineToggle) {
-      searchEngineToggle.addEventListener('click', (e: MouseEvent) => {
-        e.stopPropagation();
-        toggleEngineDropdown();
-      });
-
-      // 键盘可访问性：Enter/Space 触发
-      searchEngineToggle.addEventListener('keydown', (e: KeyboardEvent) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          e.stopPropagation();
-          toggleEngineDropdown();
-        }
-      });
+    function setMenuOpen(open: boolean): void {
+      searchEngineDropdown?.classList.toggle('active', open);
+      searchBoxElement.classList.toggle('dropdown-open', open);
+      searchEngineToggle?.setAttribute('aria-expanded', String(open));
     }
+
+    searchEngineToggle?.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const open = !searchEngineDropdown?.classList.contains('active');
+      setMenuOpen(open);
+      if (open) searchEngineDropdown?.querySelector<HTMLElement>('.active')?.focus();
+    });
+
+    searchBoxElement.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && searchEngineDropdown?.classList.contains('active')) {
+        setMenuOpen(false);
+        searchEngineToggle?.focus();
+        return;
+      }
+      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+      if (event.target === searchInputElement || !searchEngineOptions.length) return;
+      event.preventDefault();
+      const direction = event.key === 'ArrowDown' ? 1 : -1;
+      const count = searchEngineOptions.length;
+      const index = searchEngineOptions.indexOf(event.target as HTMLElement);
+      setMenuOpen(true);
+      const next =
+        index < 0 ? (direction > 0 ? 0 : count - 1) : (index + direction + count) % count;
+      searchEngineOptions[next].focus();
+    });
 
     // 点击搜索引擎选项
     searchEngineOptions.forEach((option: HTMLElement) => {
@@ -298,23 +304,19 @@ function initSearch(state: RuntimeState, dom: RuntimeDom): RuntimeSearchApi {
           // 更新 UI 显示
           updateSearchEngineUI();
 
-          // 关闭下拉菜单
-          if (searchEngineDropdown) {
-            searchEngineDropdown.classList.remove('active');
-          }
-          if (searchBox) {
-            searchBoxElement.classList.remove('dropdown-open');
-          }
+          setMenuOpen(false);
+          searchInputElement.focus();
         }
       });
     });
 
-    // 点击页面其他位置关闭下拉菜单
-    document.addEventListener('click', () => {
-      if (!searchEngineDropdown) return;
-      searchEngineDropdown.classList.remove('active');
-      if (searchBox) {
-        searchBoxElement.classList.remove('dropdown-open');
+    document.addEventListener('click', () => setMenuOpen(false));
+    searchEngineDropdown?.addEventListener('focusout', (event) => {
+      if (
+        event.relatedTarget !== searchEngineToggle &&
+        !searchEngineDropdown.contains(event.relatedTarget as Node)
+      ) {
+        setMenuOpen(false);
       }
     });
   }

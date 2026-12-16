@@ -79,10 +79,9 @@ module.exports = function initRouting(
     }
   }
 
-  // 初始化（在 window load 时执行）
-  window.addEventListener('load', () => {
+  // 在 DOM 就绪后直接绑定导航，避免外部资源延迟阻塞点击。
+  function bindNavigation(): void {
     // 获取可能在 HTML 生成后才存在的 DOM 元素
-    const categories = qsa(SELECTORS.category);
     const navItems = qsa(SELECTORS.navItem);
     const navItemWrappers = qsa(SELECTORS.navItemWrapper);
     const submenuItems = qsa(SELECTORS.submenuItem);
@@ -294,6 +293,9 @@ module.exports = function initRouting(
 
       if (!targetCategory) return false;
 
+      const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'auto'
+        : 'smooth';
       // 优化的滚动实现：滚动到使目标分类位于视口 1/4 处（更靠近顶部位置）
       try {
         // 直接获取所需元素和属性，减少重复查询
@@ -314,16 +316,16 @@ module.exports = function initRouting(
           // 执行滚动
           contentElement.scrollTo({
             top: scrollPosition,
-            behavior: 'smooth',
+            behavior,
           });
         } else {
           // 回退到基本滚动方式
-          targetCategory.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          targetCategory.scrollIntoView({ behavior, block: 'center' });
         }
       } catch (error) {
         console.error('Error during scroll:', error);
         // 回退到基本滚动方式
-        targetCategory.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        targetCategory.scrollIntoView({ behavior, block: 'center' });
       }
 
       return true;
@@ -362,13 +364,6 @@ module.exports = function initRouting(
     // 立即执行初始化，不再使用 requestAnimationFrame 延迟
     applyRouteFromLocation({ replaceInvalid: true });
 
-    // 添加载入动画
-    categories.forEach((category: HTMLElement, index: number) => {
-      setTimeout(() => {
-        category.style.opacity = '1';
-      }, index * 100);
-    });
-
     // 导航项点击效果
     navItems.forEach((item: HTMLElement) => {
       item.addEventListener('click', (e: MouseEvent) => {
@@ -384,7 +379,7 @@ module.exports = function initRouting(
         if (!pageId) return;
 
         // 处理子菜单展开/折叠
-        if (hasSubmenu && item.classList.contains('active')) {
+        if (hasSubmenu && item.classList.contains('active') && !state.isSearchActive) {
           // 当前页：保持子菜单展开状态，不做任何操作
           return;
         } else {
@@ -472,7 +467,8 @@ module.exports = function initRouting(
     } else {
       console.error('Category toggle button not found');
     }
-  });
+  }
 
+  bindNavigation();
   return { showPage };
 };

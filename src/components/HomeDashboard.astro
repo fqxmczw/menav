@@ -1,60 +1,43 @@
----
-const { page = {} } = Astro.props;
----
-
 <div class="dashboard-grid">
-  <div class="dashboard-intro">
-    <div class="dashboard-welcome">
-      <h1 class="welcome-title">{page.title}</h1>
-      <p class="welcome-subtitle">{page.subtitle}</p>
-    </div>
-
-    <div class="dashboard-clock-card">
-      <div class="clock-header">
-        <div class="clock-meta">
-          <div class="clock-greeting" id="dashboard-greeting">Hello</div>
-          <div class="clock-date" id="dashboard-date">Mon, Jan 01</div>
-        </div>
-        <div class="clock-week" id="dashboard-week">Week 1</div>
-      </div>
-
-      <div class="clock-main">
-        <div class="clock-time" id="dashboard-clock">00:00</div>
-      </div>
+  <div class="dashboard-clock-card">
+    <img class="clock-landscape" src="./clock-night.webp" alt="" />
+    <img class="clock-landscape clock-day" src="./clock-day.webp" alt="" />
+    <div class="clock-greeting" id="dashboard-greeting"></div>
+    <time class="clock-time" id="dashboard-clock"></time>
+    <div class="clock-calendar">
+      <span id="dashboard-date"></span>
+      <span id="dashboard-week"></span>
     </div>
   </div>
-
-  <div class="dashboard-stats">
-    <div class="dashboard-panel">
-      <div class="panel-sidebar">
-        <div class="panel-static-icon">
-          <span class="fas fa-bars"></span>
-        </div>
-        <button
-          class="panel-icon-btn add-btn"
-          title="Add Todo"
-          onclick="window.menavTodoApp.toggleInput()"
-        >
-          <span class="fas fa-plus"></span>
-        </button>
-      </div>
-
-      <div class="panel-content-wrapper">
-        <div class="panel-content custom-scrollbar" id="todo-list"></div>
-
-        <div
-          class="todo-input-container"
-          id="todo-input-container"
-          style="display: none; padding: var(--spacing-md);"
-        >
-          <input type="text" class="todo-input" id="todo-input-field" placeholder="New task..." />
-          <button class="todo-add-btn-small" type="button">
-            <span class="fas fa-arrow-right"></span>
-          </button>
-        </div>
-      </div>
+  <section class="dashboard-panel" aria-label="待办清单">
+    <div class="panel-heading">
+      <h2><i class="fas fa-list-check" aria-hidden="true"></i>待办清单</h2>
+      <span id="todo-count" aria-live="polite"></span>
+      <button
+        type="button"
+        class="add-btn"
+        aria-label="添加待办"
+        title="添加待办"
+        aria-expanded="false"
+        aria-controls="todo-input-container"
+      >
+        <i class="fas fa-plus" aria-hidden="true"></i>
+      </button>
     </div>
-  </div>
+    <div class="custom-scrollbar" id="todo-list"></div>
+    <form id="todo-input-container" hidden>
+      <input
+        type="text"
+        id="todo-input-field"
+        aria-label="新待办"
+        autocomplete="off"
+        placeholder="输入待办事项…"
+      />
+      <button class="todo-add-btn-small" type="submit" aria-label="保存待办"
+        ><i class="fas fa-arrow-up"></i></button
+      >
+    </form>
+  </section>
 </div>
 
 <script is:inline>
@@ -81,11 +64,13 @@ const { page = {} } = Astro.props;
       if (!clockEl || !dateEl) return;
 
       var now = new Date();
-      clockEl.textContent = now.toLocaleTimeString('en-US', {
+      var time = now.toLocaleTimeString('en-US', {
         hour12: false,
         hour: '2-digit',
         minute: '2-digit',
       });
+      if (clockEl.textContent === time) return;
+      clockEl.textContent = time;
       dateEl.textContent = now.toLocaleDateString('en-US', {
         weekday: 'short',
         month: 'short',
@@ -96,31 +81,38 @@ const { page = {} } = Astro.props;
     }
 
     setInterval(updateDashboardClock, 1000);
+    document.addEventListener('visibilitychange', updateDashboardClock);
     updateDashboardClock();
 
     var TODO_STORAGE_KEY = 'menav_todos_v1';
 
+    var list = document.getElementById('todo-list');
+    var form = document.getElementById('todo-input-container');
+    var field = document.getElementById('todo-input-field');
+    var addButton = document.querySelector('.dashboard-panel .add-btn');
+
     window.menavTodoApp = {
       todos: [],
-      isIgnoreBlur: false,
 
       init: function () {
         this.load();
-        this.bindInputEvents();
         this.render();
-      },
-
-      bindInputEvents: function () {
-        var field = document.getElementById('todo-input-field');
-        var button = document.querySelector('.todo-add-btn-small');
-        if (field) {
-          field.addEventListener('keydown', this.handleInputKey.bind(this));
-          field.addEventListener('blur', this.handleBlur.bind(this));
-        }
-        if (button) {
-          button.addEventListener('mousedown', this.preventBlur.bind(this));
-          button.addEventListener('click', this.addFromInput.bind(this));
-        }
+        addButton.addEventListener('click', () => this.toggleInput());
+        form.addEventListener('submit', (event) => {
+          event.preventDefault();
+          this.addFromInput();
+        });
+        form.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && !event.isComposing) {
+            this.toggleInput();
+            addButton.focus();
+          }
+        });
+        document.addEventListener('pointerdown', (event) => {
+          if (!form.hidden && !form.contains(event.target) && !addButton.contains(event.target)) {
+            this.toggleInput();
+          }
+        });
       },
 
       load: function () {
@@ -144,104 +136,72 @@ const { page = {} } = Astro.props;
       },
 
       toggleInput: function () {
-        var container = document.getElementById('todo-input-container');
-        var field = document.getElementById('todo-input-field');
-        if (!container || !field) return;
-        if (container.style.display === 'none') {
-          container.style.display = 'flex';
-          field.focus();
-        } else {
-          container.style.display = 'none';
-        }
-      },
-
-      handleBlur: function () {
-        var self = this;
-        setTimeout(function () {
-          if (self.isIgnoreBlur) {
-            self.isIgnoreBlur = false;
-            return;
-          }
-          var container = document.getElementById('todo-input-container');
-          if (container) container.style.display = 'none';
-        }, 200);
-      },
-
-      preventBlur: function () {
-        this.isIgnoreBlur = true;
+        form.hidden = !form.hidden;
+        addButton.setAttribute('aria-expanded', String(!form.hidden));
+        addButton.title = form.hidden ? '添加待办' : '关闭输入框';
+        addButton.setAttribute('aria-label', addButton.title);
+        if (!form.hidden) field.focus();
       },
 
       addFromInput: function () {
-        var input = document.getElementById('todo-input-field');
-        if (input && input.value.trim()) {
-          this.todos.push({ text: input.value.trim(), done: false });
-          input.value = '';
-          this.save();
-          this.render();
-          var list = document.getElementById('todo-list');
-          if (list) list.scrollTop = list.scrollHeight;
-          input.focus();
-        }
+        var text = field.value.trim();
+        if (!text) return;
+        this.todos.push({ text: text, done: false });
+        field.value = '';
+        this.save();
+        this.render();
+        list.scrollTop = list.scrollHeight;
+        field.focus();
       },
 
-      handleInputKey: function (e) {
-        if (e.key === 'Enter') this.addFromInput();
+      updateCount: function () {
+        var done = this.todos.filter((todo) => todo.done).length;
+        document.getElementById('todo-count').textContent = done + ' / ' + this.todos.length;
       },
 
       toggle: function (index) {
-        this.todos[index].done = !this.todos[index].done;
+        var todo = this.todos[index];
+        todo.done = !todo.done;
+        list.children[index].querySelector('input').checked = todo.done;
         this.save();
-        this.render();
+        this.updateCount();
       },
 
-      remove: function (index, e) {
-        if (e) e.stopPropagation();
+      remove: function (index) {
         this.todos.splice(index, 1);
         this.save();
         this.render();
+        var next = list.children[Math.min(index, this.todos.length - 1)];
+        (next ? next.querySelector('.todo-delete-btn') : addButton).focus({ preventScroll: true });
       },
 
       render: function () {
-        var container = document.getElementById('todo-list');
-        if (!container) return;
-        if (this.todos.length === 0) {
-          container.innerHTML = '<div class="empty-todo-hint">No tasks.</div>';
+        this.updateCount();
+        list.replaceChildren();
+        if (!this.todos.length) {
+          list.textContent = '暂无待办';
           return;
         }
-        container.innerHTML = this.todos
-          .map(
-            function (todo, index) {
-              return (
-                '<div class="todo-item ' +
-                (todo.done ? 'done' : '') +
-                '" onclick="window.menavTodoApp.toggle(' +
-                index +
-                ')">' +
-                '<div class="todo-checkbox ' +
-                (todo.done ? 'checked' : '') +
-                '">' +
-                (todo.done ? '<span class="fas fa-check"></span>' : '') +
-                '</div>' +
-                '<div class="todo-text" title="' +
-                this.escapeHtml(todo.text) +
-                '">' +
-                this.escapeHtml(todo.text) +
-                '</div>' +
-                '<button class="todo-delete-btn" onclick="window.menavTodoApp.remove(' +
-                index +
-                ', event)" title="Delete">' +
-                '<span class="fas fa-trash-alt"></span>' +
-                '</button></div>'
-              );
-            }.bind(this)
-          )
-          .join('');
-      },
-
-      escapeHtml: function (text) {
-        var div = document.createElement('div');
-        div.textContent = text;
-        return div.innerHTML;
+        this.todos.forEach((todo, index) => {
+          var row = document.createElement('div');
+          row.className = 'todo-item';
+          var label = document.createElement('label');
+          var checkbox = document.createElement('input');
+          checkbox.type = 'checkbox';
+          checkbox.checked = todo.done;
+          checkbox.addEventListener('change', () => this.toggle(index));
+          var text = document.createElement('span');
+          text.textContent = text.title = todo.text;
+          label.append(checkbox, text);
+          var remove = document.createElement('button');
+          remove.className = 'todo-delete-btn';
+          remove.title = '删除待办';
+          remove.setAttribute('aria-label', '删除 ' + todo.text);
+          remove.innerHTML = '<i class="fas fa-trash-can" aria-hidden="true"></i>';
+          remove.addEventListener('click', () => this.remove(index));
+          row.append(label, remove);
+          list.append(row);
+        });
       },
     };
 

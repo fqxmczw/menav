@@ -1,28 +1,75 @@
 import type { NestedStructureNode } from '../types';
 
-const { SELECTORS, byId, qs, qsa } = require('../dom/selectors.ts') as typeof import('../dom/selectors');
+const { SELECTORS, byId, qs, qsa } =
+  require('../dom/selectors.ts') as typeof import('../dom/selectors');
 
 // 多层级嵌套书签功能
-function getCollapsibleNestedContainers(root: ParentNode | null): HTMLElement[] {
-  if (!root) return [];
-  const headers = qsa(SELECTORS.nestedCollapsibleHeader, root);
-  return Array.from(headers)
-    .map((header) => header.parentElement)
-    .filter((element: HTMLElement | null): element is HTMLElement => Boolean(element));
+function getActiveHeaders(): HTMLElement[] {
+  const page = qs(SELECTORS.pageActive);
+  return page ? qsa(SELECTORS.nestedCollapsibleHeader, page) : [];
 }
 
-function isNestedContainerCollapsible(container: HTMLElement | null): container is HTMLElement {
-  if (!container) return false;
+const panelAnimations = new WeakMap<HTMLElement, Animation>();
 
-  if (container.classList.contains('category')) {
-    return Boolean(qs(SELECTORS.nestedCategoryHeader, container));
+function setCollapsed(header: HTMLElement, content: HTMLElement, collapsed: boolean): void {
+  if (collapsed && content.contains(document.activeElement)) {
+    header.focus();
   }
+  header.parentElement?.classList.toggle('collapsed', collapsed);
+  header.setAttribute('aria-expanded', String(!collapsed));
+  content.inert = collapsed;
+}
 
-  if (container.classList.contains('group')) {
-    return Boolean(qs(SELECTORS.nestedGroupHeader, container));
+function setNestedState(headers: HTMLElement[], collapsed: boolean): void {
+  const animate = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 先读取当前帧，再一次性切换所有层级，避免父容器量到子项的旧高度。
+  const panels = headers.flatMap((header) => {
+    const container = header.parentElement;
+    const content = header.nextElementSibling;
+    if (!container || !(content instanceof HTMLElement)) return [];
+    const from = animate ? content.getBoundingClientRect().height : 0;
+    return [{ container, header, content, from }];
+  });
+
+  for (const { container, header, content } of panels) {
+    panelAnimations.get(content)?.cancel();
+    setCollapsed(header, content, collapsed);
+    localStorage.setItem(toggleStateKey(container), collapsed ? 'collapsed' : 'expanded');
   }
+  syncCategoryToggle();
+  if (!animate) return;
 
-  return false;
+  // 子标题的间距和内容高度可能仍在变化，支持时让展开终点跟随自然高度。
+  const autoHeight = !collapsed && CSS.supports('height', 'calc-size(auto, size)');
+  if (!collapsed && !autoHeight && panels.length > 1) {
+    // 只能使用像素终点时，先让嵌套标题的下边距到位，避免父层在动画结束时跳动。
+    for (const { header } of panels) {
+      if (!header.closest('.category-content, .group-content')) continue;
+      for (const transition of header.getAnimations()) {
+        if (
+          transition instanceof CSSTransition &&
+          transition.transitionProperty === 'margin-bottom'
+        ) {
+          transition.finish();
+        }
+      }
+    }
+  }
+  const heights = panels.map(({ content }) =>
+    collapsed ? 0 : content.getBoundingClientRect().height
+  );
+  panels.forEach(({ content, from }, index) => {
+    const to = heights[index];
+    if (from === to) return;
+    const animation = content.animate(
+      [
+        { height: `${from}px`, overflow: 'clip' },
+        { height: autoHeight ? 'calc-size(auto, size)' : `${to}px`, overflow: 'clip' },
+      ],
+      { duration: 300, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' }
+    );
+    panelAnimations.set(content, animation);
+  });
 }
 
 // 更新分类切换按钮图标
@@ -40,20 +87,15 @@ function updateCategoryToggleIcon(state: 'up' | 'down'): void {
     icon.className = 'fas fa-angle-double-down';
     toggleBtn.setAttribute('aria-label', '展开分类');
   }
+  toggleBtn.title = toggleBtn.getAttribute('aria-label') || '';
 }
 
 // 切换嵌套元素
-function toggleNestedElement(container: HTMLElement | null): void {
-  if (!isNestedContainerCollapsible(container)) return;
-  const isCollapsed = container.classList.contains('collapsed');
-
-  if (isCollapsed) {
-    container.classList.remove('collapsed');
-    saveToggleState(container, 'expanded');
-  } else {
-    container.classList.add('collapsed');
-    saveToggleState(container, 'collapsed');
-  }
+function toggleNestedElement(header: HTMLElement): void {
+  const container = header.parentElement;
+  if (!container) return;
+  const collapsed = !container.classList.contains('collapsed');
+  setNestedState([header], collapsed);
 
   // 触发自定义事件
   const event = new CustomEvent('nestedToggle', {
@@ -61,47 +103,40 @@ function toggleNestedElement(container: HTMLElement | null): void {
       element: container,
       type: container.dataset.type,
       name: container.dataset.name,
-      isCollapsed: !isCollapsed,
+      isCollapsed: collapsed,
     },
   });
   document.dispatchEvent(event);
 }
 
-// 保存切换状态
-function saveToggleState(element: HTMLElement, state: 'expanded' | 'collapsed'): void {
-  const type = element.dataset.type;
-  const name = element.dataset.name;
-  const level = element.dataset.level || '1';
-  const key = `menav-toggle-${type}-${level}-${name}`;
-  localStorage.setItem(key, state);
-}
-
-// 恢复切换状态
-function restoreToggleState(element: HTMLElement | null): void {
-  if (!element) return;
-  const type = element.dataset.type;
-  const name = element.dataset.name;
-  const level = element.dataset.level || '1';
-  const key = `menav-toggle-${type}-${level}-${name}`;
-  const savedState = localStorage.getItem(key);
-
-  if (savedState === 'collapsed') {
-    element.classList.add('collapsed');
-  }
+function toggleStateKey(element: HTMLElement): string {
+  const { type, name, level } = element.dataset;
+  return `menav-toggle-${type}-${level || '1'}-${name}`;
 }
 
 // 初始化嵌套分类
 function initializeNestedCategories(): void {
-  // 为所有可折叠元素添加切换功能
-  qsa(SELECTORS.nestedToggleHeader).forEach((header: HTMLElement) => {
-    header.addEventListener('click', function (this: HTMLElement, e: Event) {
-      e.stopPropagation();
-      const container = this.parentElement;
-      toggleNestedElement(container);
-    });
+  document.addEventListener('menav:pageChanged', syncCategoryToggle);
+  qsa(SELECTORS.nestedCollapsibleHeader).forEach((header, index) => {
+    const container = header.parentElement;
+    const content = header.nextElementSibling;
+    if (!container || !(content instanceof HTMLElement)) return;
 
-    // 恢复保存的状态
-    restoreToggleState(header.parentElement);
+    content.id ||= `menav-panel-${index}`;
+    header.tabIndex = 0;
+    header.setAttribute('role', 'button');
+    header.setAttribute('aria-controls', content.id);
+    setCollapsed(header, content, localStorage.getItem(toggleStateKey(container)) === 'collapsed');
+
+    header.addEventListener('click', (event) => {
+      event.stopPropagation();
+      toggleNestedElement(header);
+    });
+    header.addEventListener('keydown', (event) => {
+      if (event.target !== header || (event.key !== 'Enter' && event.key !== ' ')) return;
+      event.preventDefault();
+      if (!event.repeat) header.click();
+    });
   });
 }
 
@@ -144,40 +179,28 @@ function extractNestedData(element: HTMLElement): NestedStructureNode {
 }
 
 function expandAll(): void {
-  const activePage = qs(SELECTORS.pageActive);
-  if (activePage) {
-    getCollapsibleNestedContainers(activePage).forEach((element) => {
-      element.classList.remove('collapsed');
-      saveToggleState(element, 'expanded');
-    });
-  }
+  setNestedState(getActiveHeaders(), false);
 }
 
 function collapseAll(): void {
-  const activePage = qs(SELECTORS.pageActive);
-  if (activePage) {
-    getCollapsibleNestedContainers(activePage).forEach((element) => {
-      element.classList.add('collapsed');
-      saveToggleState(element, 'collapsed');
-    });
-  }
+  setNestedState(getActiveHeaders(), true);
+}
+
+function shouldCollapseAll(headers: HTMLElement[]): boolean {
+  const collapsed = headers.filter((header) =>
+    header.parentElement?.classList.contains('collapsed')
+  );
+  return collapsed.length < headers.length / 2;
+}
+
+function syncCategoryToggle(): void {
+  const headers = getActiveHeaders();
+  updateCategoryToggleIcon(shouldCollapseAll(headers) ? 'up' : 'down');
 }
 
 function toggleCategories(): void {
-  const activePage = qs(SELECTORS.pageActive);
-  if (!activePage) return;
-
-  const allElements = getCollapsibleNestedContainers(activePage);
-  const collapsedElements = allElements.filter((element) => element.classList.contains('collapsed'));
-  if (allElements.length === 0) return;
-
-  if (collapsedElements.length >= allElements.length / 2) {
-    expandAll();
-    updateCategoryToggleIcon('up');
-  } else {
-    collapseAll();
-    updateCategoryToggleIcon('down');
-  }
+  const headers = getActiveHeaders();
+  if (headers.length) setNestedState(headers, shouldCollapseAll(headers));
 }
 
 function toggleCategory(
@@ -193,9 +216,9 @@ function toggleCategory(
   if (subgroupName) selector += ` [data-name="${subgroupName}"]`;
 
   const element = qs(selector);
-  if (element) {
-    toggleNestedElement(element);
-  }
+  if (!element) return;
+  const header = qs(SELECTORS.nestedHeader, element);
+  if (header?.matches(SELECTORS.nestedCollapsibleHeader)) toggleNestedElement(header);
 }
 
 function getNestedStructure(): NestedStructureNode[] {

@@ -11,7 +11,7 @@
   left: 0;
   bottom: 0;
   border-right: 1px solid var(--border-color);
-  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.08);
+
   z-index: 100;
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
@@ -42,7 +42,7 @@
   justify-content: center;
   display: flex;
   align-items: center;
-  height: 3.75rem;
+  height: 5.25rem;
   /* 确保与展开状态高度一致 */
   margin-bottom: 0.8rem;
   /* 收起态同样拉开与按钮的间距 */
@@ -66,7 +66,7 @@
 /* 侧边栏头部区域 */
 .sidebar .logo {
   grid-area: header;
-  padding: 1.2rem 1.2rem 0.6rem;
+  padding: 0 1.4rem;
   /* 调整上下padding更紧凑 */
   display: flex;
   align-items: center;
@@ -74,7 +74,7 @@
   /* 防止内容溢出 */
   position: relative;
   /* 添加相对定位，作为按钮的参考 */
-  height: 3.75rem;
+  height: 5.25rem;
   /* 固定高度 60px */
   margin-bottom: 0.8rem;
   /* 与下方按钮区域拉开间距 */
@@ -110,8 +110,8 @@
   font-size: 1.4rem;
   color: var(--text-bright);
   margin-bottom: 0;
-  padding-left: 0.5rem;
-  letter-spacing: 0.5px;
+  padding-left: 0.16rem;
+  letter-spacing: -0.02em;
   transition:
     opacity 0.3s ease,
     transform 0.3s ease;
@@ -195,7 +195,7 @@
   /* 允许在 CSS Grid 内正确收缩与滚动，避免把 footer 挤出可视区域 */
   overflow: hidden;
   /* 导航项常驻显示，分类列表在独立面板内滚动 */
-  padding: 0 1.2rem;
+  padding: 0 1rem;
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
@@ -348,8 +348,6 @@
 .submenu-item:hover {
   background-color: var(--secondary-bg);
   color: var(--text-bright);
-  padding-left: 1.2rem;
-  /* 悬浮时轻微右移增加动感 */
 }
 
 .submenu-item:hover i {
@@ -566,7 +564,9 @@
 main.content {
   flex: 1;
   margin-left: var(--sidebar-width);
-  padding: 1.5rem 1rem;
+  --content-gutter: clamp(1.25rem, 3.35vw, 4rem);
+  padding: 0 var(--content-gutter);
+  scroll-padding-top: 7rem;
   background-color: var(--bg-color);
   position: relative;
   height: var(--app-height, 100vh);
@@ -620,17 +620,17 @@ body main.content.expanded {
 }
 
 /* 仅在交互时启用布局相关过渡，避免首帧闪烁 */
-.with-anim .sidebar {
-  transition:
-    width 0.3s ease,
-    background-color 0.3s ease;
-}
-
-.with-anim main.content {
-  transition:
-    background-color 0.3s ease,
-    margin-left 0.3s ease,
-    width 0.3s ease;
+@media (min-width: 769px) {
+  .with-anim .sidebar {
+    transition:
+      width var(--transition-normal),
+      background-color var(--transition-normal);
+  }
+  .with-anim main.content {
+    transition:
+      background-color var(--transition-normal),
+      margin-left var(--transition-normal);
+  }
 }
 
 /* Visual refinements: navigation and submenu states */
@@ -656,29 +656,12 @@ body main.content.expanded {
 
 .nav-item.active {
   background-color: var(--accent-surface-soft);
-  border: 1px solid var(--border-subtle);
-  color: var(--text-bright);
+  color: var(--accent-color);
   font-weight: 600;
-}
-
-.nav-item.active::before {
-  content: '';
-  position: absolute;
-  width: 3px;
-  height: 52%;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  border-radius: 0 3px 3px 0;
-  background-color: var(--accent-color);
 }
 
 .nav-item.active i {
   color: var(--accent-color);
-}
-
-.sidebar.collapsed .nav-item.active::before {
-  display: none;
 }
 
 main.content {

@@ -3,21 +3,23 @@
    ============================================
 
    主题文件只覆盖变量，不复制组件样式。
-   默认主题为深色；light-theme/theme-preload 使用暖灰 Notion 风格。
+   默认主题为深色；light-theme/theme-preload 使用明亮雾蓝。
    ============================================ */
 
 :root {
   /* 默认深色主题 */
-  --bg-color: #0b0e14;
-  --sidebar-bg: #11151d;
-  --secondary-bg: #181d28;
+  color-scheme: dark;
+  --bg-color: #10141e;
+  --search-tint: rgba(27, 34, 49, 0.86);
+  --sidebar-bg: #151a26;
+  --secondary-bg: #1b2231;
 
   --card-bg-gradient-1: #151a24;
   --card-bg-gradient-2: #131720;
 
-  --site-card-bg-gradient-1: #1a202c;
-  --site-card-bg-gradient-2: #181d28;
-  --site-card-hover-bg: #222a3a;
+  --site-card-bg-gradient-1: #1b2231;
+  --site-card-bg-gradient-2: #1b2231;
+  --site-card-hover-bg: #232e42;
 
   --text-color: #dce2ec;
   --text-muted: #8b95a7;
@@ -30,17 +32,17 @@
   --scrollbar-color: rgba(255, 255, 255, 0.2);
   --scrollbar-hover-color: rgba(255, 255, 255, 0.3);
 
-  --accent-color: #6b93c8;
+  --accent-color: #98b7ff;
   --accent-hover: #83a8da;
-  --accent-rgb: 107, 147, 200;
+  --accent-rgb: 152, 183, 255;
 
   --nav-item-color: #9ba5b7;
   --success-color: #30d158;
   --error-color: #ff453a;
   --white-color: #ffffff;
 
-  --gradient-color: linear-gradient(135deg, #6b93c8 0%, #a855f7 50%, #ff6b6b 100%);
-  --gradient-color-simple: linear-gradient(135deg, #6b93c8 0%, #a855f7 100%);
+  --gradient-color: linear-gradient(135deg, #98b7ff 0%, #a855f7 50%, #ff6b6b 100%);
+  --gradient-color-simple: linear-gradient(135deg, #98b7ff 0%, #a855f7 100%);
 
   --card-bg-rgb: 21, 26, 36;
   --surface-frosted: rgba(var(--card-bg-rgb), 0.65);
@@ -53,7 +55,7 @@
   --surface-tooltip: rgba(var(--card-bg-rgb), 0.95);
   --content-bg-ambient: radial-gradient(
     ellipse at 50% 0%,
-    rgba(107, 147, 200, 0.08),
+    rgba(152, 183, 255, 0.08),
     transparent 58%
   );
   --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.12);
@@ -83,22 +85,24 @@
   --neutral-table-alt-bg: rgba(127, 127, 127, 0.04);
 }
 
-/* 暖灰 Notion 风格浅色主题 */
+/* 明亮雾蓝浅色主题 */
 html.theme-preload,
 html.light-theme {
-  --bg-color: #ecece6;
-  --sidebar-bg: #f4f4ef;
-  --secondary-bg: #e8e9e3;
+  color-scheme: light;
+  --bg-color: #f4f6fa;
+  --search-tint: rgba(255, 255, 255, 0.94);
+  --sidebar-bg: #ffffff;
+  --secondary-bg: #eef2f8;
 
-  --card-bg-gradient-1: #f8f8f4;
-  --card-bg-gradient-2: #f3f3ee;
+  --card-bg-gradient-1: #ffffff;
+  --card-bg-gradient-2: #fcfdff;
   --site-card-bg-gradient-1: #ffffff;
-  --site-card-bg-gradient-2: #fafaf7;
+  --site-card-bg-gradient-2: #ffffff;
   --site-card-hover-bg: #ffffff;
 
-  --text-color: #2c3038;
-  --text-muted: #68707d;
-  --text-bright: #17191c;
+  --text-color: #293851;
+  --text-muted: #65728a;
+  --text-bright: #14233b;
 
   --border-color: rgba(0, 0, 0, 0.08);
   --shadow-color: rgba(0, 0, 0, 0.1);
@@ -107,17 +111,17 @@ html.light-theme {
   --scrollbar-color: rgba(0, 0, 0, 0.1);
   --scrollbar-hover-color: rgba(0, 0, 0, 0.2);
 
-  --accent-color: #4f73a3;
+  --accent-color: #365fc3;
   --accent-hover: #3e608e;
-  --accent-rgb: 79, 115, 163;
+  --accent-rgb: 54, 95, 195;
 
-  --nav-item-color: #5b6370;
+  --nav-item-color: #526079;
   --success-color: #4caf50;
   --error-color: #f44336;
   --white-color: #ffffff;
 
-  --gradient-color: linear-gradient(135deg, #4f73a3 0%, #a855f7 50%, #ff6b6b 100%);
-  --gradient-color-simple: linear-gradient(135deg, #4f73a3 0%, #a855f7 100%);
+  --gradient-color: linear-gradient(135deg, #365fc3 0%, #a855f7 50%, #ff6b6b 100%);
+  --gradient-color-simple: linear-gradient(135deg, #365fc3 0%, #a855f7 100%);
 
   --card-bg-rgb: 240, 240, 235;
   --surface-frosted: rgba(var(--card-bg-rgb), 0.65);
@@ -130,11 +134,11 @@ html.light-theme {
   --surface-tooltip: rgba(var(--card-bg-rgb), 0.95);
   --content-bg-ambient: radial-gradient(
     ellipse at 50% 0%,
-    rgba(79, 115, 163, 0.07),
+    rgba(54, 95, 195, 0.07),
     transparent 58%
   );
-  --shadow-card: 0 2px 8px rgba(42, 46, 54, 0.045);
-  --shadow-card-hover: 0 12px 28px rgba(42, 46, 54, 0.11);
+  --shadow-card: 0 2px 4px rgba(25, 48, 86, 0.035);
+  --shadow-card-hover: 0 7px 18px rgba(25, 48, 86, 0.09);
   --shadow-floating: 0 8px 24px rgba(42, 46, 54, 0.14);
   --card-inner-highlight: inset 0 1px rgba(255, 255, 255, 0.8);
   --border-subtle: rgba(35, 40, 48, 0.055);

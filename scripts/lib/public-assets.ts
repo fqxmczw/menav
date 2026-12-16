@@ -223,6 +223,17 @@ function copySiteFavicon(config: ConfigLike, log: PublicAssetsLogger): void {
 }
 
 function prepareIconAssets(config: ConfigLike, log: PublicAssetsLogger): void {
+  // Keep the icon font available before any external favicons load.
+  const fontAwesome = path.dirname(require.resolve('@fortawesome/fontawesome-free/package.json'));
+  for (const file of [
+    'css/all.min.css',
+    'LICENSE.txt',
+    'webfonts/fa-brands-400.woff2',
+    'webfonts/fa-regular-400.woff2',
+    'webfonts/fa-solid-900.woff2',
+  ]) {
+    copyFile(path.join(fontAwesome, file), path.join('public/assets/fontawesome', file));
+  }
   copyLocalFaviconUrls(config, log);
   copySiteFavicon(config, log);
 }

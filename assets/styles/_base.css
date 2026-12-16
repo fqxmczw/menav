@@ -15,45 +15,6 @@
   border: 0;
 }
 
-/* 主题切换按钮 - 调整为 iOS 风格 */
-.theme-toggle {
-  position: fixed;
-  bottom: var(--spacing-xl);
-  right: var(--spacing-xl);
-  width: 2.6rem;
-  height: 2.6rem;
-  border-radius: var(--radius-lg);
-  background: var(--surface-frosted);
-  border: 1px solid var(--border-color);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  color: var(--text-color);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all var(--transition-normal);
-  transition-timing-function: var(--transition-bounce);
-  z-index: 100;
-  box-shadow: var(--shadow-floating), var(--card-inner-highlight);
-}
-
-.theme-toggle:hover {
-  transform: translateY(-2px);
-  background: var(--surface-frosted-hover);
-  box-shadow: 0 6px 20px var(--shadow-color);
-  color: var(--accent-color);
-}
-
-.theme-toggle:active {
-  transform: translateY(0);
-  box-shadow: 0 2px 8px var(--shadow-color);
-}
-
-.theme-toggle i {
-  font-size: 18px;
-}
-
 /* 全局样式 */
 * {
   margin: 0;
