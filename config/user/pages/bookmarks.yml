@@ -717,6 +717,10 @@ categories:
             url: https://register.wybcs.work/?tab=explore
             icon: fas fa-link
             description: ""
+          - name: CC Play
+            url: https://ccemby.eu.org/
+            icon: fas fa-link
+            description: ""
       - name: 资源站
         icon: fas fa-folder
         path:
