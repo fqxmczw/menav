@@ -693,10 +693,6 @@ categories:
             url: https://intro.bgp.yt/
             icon: fas fa-link
             description: ""
-          - name: MICU
-            url: https://wiki.micu.me/
-            icon: fas fa-link
-            description: ""
           - name: EdgeEmby
             url: https://staryuki.com/
             icon: fas fa-link
@@ -705,16 +701,8 @@ categories:
             url: https://www.miraiemby.com/
             icon: fas fa-link
             description: ""
-          - name: OverCooked
-            url: https://s.zhuhule.com/user
-            icon: fas fa-link
-            description: ""
           - name: 益禾堂
             url: https://yh.4348663.xyz:12307/home
-            icon: fas fa-link
-            description: ""
-          - name: 宸澄
-            url: https://register.wybcs.work/?tab=explore
             icon: fas fa-link
             description: ""
           - name: CC Play
